@@ -1,0 +1,721 @@
+{
+    "0": {
+        "message": "连接超时。请检查您的网络连接。如果您的网络运行正常，则可能是服务器宕机。"
+    },
+    "skipResumeAction": {
+        "message": "暂停时进入片段，恢复播放后"
+    },
+    "speedUpResumeAction": {
+        "message": "快进过程中暂停，恢复播放后"
+    },
+    "expandSkipNotices": {
+        "message": "展开堆叠的提示"
+    },
+    "fullName": {
+        "message": "BiliJev",
+        "description": "Name of the extension."
+    },
+    "shortName": {
+        "message": "BiliJev"
+    },
+    "Description": {
+        "message": "纯本地运行的 B 站商业赞助 AI 识别与跳过扩展（基于 Jev）。需自备 API 密钥及非国内 IP 网络环境（国内 IP 会返回 451）。",
+        "description": "Description of the extension."
+    },
+    "close": {
+        "message": "关闭"
+    },
+    "upvoteButtonInfo": {
+        "message": "给这个片段点赞"
+    },
+    "reportButtonInfo": {
+        "message": "反馈此片段错误。"
+    },
+    "Hide": {
+        "message": "不再显示"
+    },
+    "unskip": {
+        "message": "取消跳过"
+    },
+    "reskip": {
+        "message": "重新跳过"
+    },
+    "unmute": {
+        "message": "取消静音"
+    },
+    "paused": {
+        "message": "已暂停"
+    },
+    "manualPaused": {
+        "message": "计时器已停止"
+    },
+    "sponsorStart": {
+        "message": "片段现在开始"
+    },
+    "refreshSegments": {
+        "message": "刷新片段"
+    },
+    "success": {
+        "message": "成功 ！"
+    },
+    "voted": {
+        "message": "已投票！"
+    },
+    "connectionError": {
+        "message": "连接错误。错误代码： "
+    },
+    "openPopup": {
+        "message": "打开 BiliJev 弹窗"
+    },
+    "closePopup": {
+        "message": "关闭弹窗"
+    },
+    "whitelistChannel": {
+        "message": "将UP主列入白名单"
+    },
+    "removeFromWhitelist": {
+        "message": "将UP主移出白名单"
+    },
+    "pageNavigation": {
+        "message": "页面导航"
+    },
+    "Options": {
+        "message": "选项"
+    },
+    "showNotice": {
+        "message": "重新显示空降提醒"
+    },
+    "showSkipNotice": {
+        "message": "跳过片段时显示提醒弹窗"
+    },
+    "setSkipShortcut": {
+        "message": "跳过片段",
+        "description": "Keybind label"
+    },
+    "setNextSegmentKeybind": {
+        "message": "跳转到下一个标记片段"
+    },
+    "setPreviousSegmentKeybind": {
+        "message": "跳转到上一个标记片段"
+    },
+    "timelineHoverJumpEnd": {
+        "message": "Shift+点击跳至片段结尾"
+    },
+    "timelineHoverJumpPoi": {
+        "message": "Shift+点击空降此处"
+    },
+    "setCloseSkipNoticeKeybind": {
+        "message": "关闭跳过通知",
+        "description": "Keybind label"
+    },
+    "keybindDescription": {
+        "message": "请按下想绑定的按键。如果您想使用组合快捷键，请勾选左侧的选项。"
+    },
+    "disableSkipping": {
+        "message": "已启用跳过"
+    },
+    "enableSkipping": {
+        "message": "已关闭跳过"
+    },
+    "errorCode": {
+        "message": "错误代码： "
+    },
+    "skip": {
+        "message": "跳过"
+    },
+    "pauseSpeedUp": {
+        "message": "暂停快进"
+    },
+    "resumeSpeedUp": {
+        "message": "恢复快进"
+    },
+    "mute": {
+        "message": "静音"
+    },
+    "full": {
+        "message": "整个视频",
+        "description": "Used for the name of the option to label an entire video as sponsor or self promotion."
+    },
+    "skip_category": {
+        "message": "跳过{0}？"
+    },
+    "mute_category": {
+        "message": "要静音 {0} 吗?"
+    },
+    "skip_to_category": {
+        "message": "要跳到 {0} 吗?",
+        "description": "Used for skipping to things (Skip to Highlight)"
+    },
+    "autoSkipped": {
+        "message": "{0} 准备跳过",
+        "description": "Example: Ready Sponsor Skipped"
+    },
+    "autoMuted": {
+        "message": "{0} 准备静音",
+        "description": "Example: Ready Sponsor Muted"
+    },
+    "skipped": {
+        "message": "{0} 已跳过",
+        "description": "Example: Sponsor Skipped"
+    },
+    "muted": {
+        "message": "{0} 已静音",
+        "description": "Example: Sponsor Muted"
+    },
+    "skipped_to_category": {
+        "message": "已跳至 {0}",
+        "description": "Used for skipping to things (Skipped to Highlight)"
+    },
+    "audioNotification": {
+        "message": "跳过时播放音频提醒"
+    },
+    "audioNotificationDescription": {
+        "message": "在跳过片段时播放音频提醒。如果禁用（或禁用自动跳过），则不会播放声音。"
+    },
+    "customSkipSound": {
+        "message": "自定义跳过提示音"
+    },
+    "customSkipSoundDescription": {
+        "message": "自动跳过片段时播放你自己的音效文件，代替默认提示音。请选择不超过 2MB 且不超过 10 秒的音频文件。"
+    },
+    "customSkipSoundChoose": {
+        "message": "选择音效文件"
+    },
+    "customSkipSoundPlay": {
+        "message": "试听"
+    },
+    "customSkipSoundStop": {
+        "message": "停止"
+    },
+    "customSkipSoundReset": {
+        "message": "恢复默认"
+    },
+    "customSkipSoundEnabled": {
+        "message": "自定义音效：$SOUND_NAME$",
+        "placeholders": {
+            "sound_name": {
+                "content": "$1"
+            }
+        }
+    },
+    "customSkipSoundDefault": {
+        "message": "当前使用默认提示音"
+    },
+    "customSkipSoundTooLarge": {
+        "message": "所选文件过大，请选择不超过 2MB 的音频文件。"
+    },
+    "customSkipSoundTooLong": {
+        "message": "所选音效超过 $MAX_SECONDS$ 秒，请更换更短的文件。",
+        "placeholders": {
+            "max_seconds": {
+                "content": "$1"
+            }
+        }
+    },
+    "customSkipSoundInvalid": {
+        "message": "所选文件无法作为音频解码，请更换文件。"
+    },
+    "skipSoundVolume": {
+        "message": "提示音音量"
+    },
+    "skipSoundVolumeDescription": {
+        "message": "跳过提示音的播放音量（0-100%）。试听与实际跳过时使用相同音量。"
+    },
+    "skipSoundFade": {
+        "message": "提示音淡出"
+    },
+    "skipSoundFadeDescription": {
+        "message": "音效播放到指定进度后逐渐淡出到静音（如 75% 表示最后 25% 淡出）。100% 表示不淡出。试听与实际跳过时使用相同淡出。"
+    },
+    "showTimeWithSkips": {
+        "message": "显示去除可跳片段后的视频时长"
+    },
+    "showTimeWithSkipsDescription": {
+        "message": "此时间位于进度条下方的时长旁边，用括号框住。 显示的是视频减去所有可跳片段后的时间，可跳片段包括标记为“在进度条中显示”的片段。"
+    },
+    "minsLower": {
+        "message": "分钟"
+    },
+    "projectRepo": {
+        "message": "项目代码"
+    },
+    "statusReminder": {
+        "message": "请稍后重试，或在插件设置中检查服务器连接状态。"
+    },
+    "createdBy": {
+        "message": "创建者"
+    },
+    "minDuration": {
+        "message": "最短片段时长(秒)："
+    },
+    "minDurationDescription": {
+        "message": "短于设定值的片段将不会被跳过或显示在播放器中。"
+    },
+    "enableSkipOnSeekToSegment": {
+        "message": "快进到片段中间时仍然跳过"
+    },
+    "whatSkipOnSeekToSegment": {
+        "message": "启用后，当你通过方向键快进跳过了广告片段的开头、但仍处于片段中间时，插件依然会自动跳过该片段。"
+    },
+    "optionSectionSkipNotice": {
+        "message": "跳过提醒弹窗"
+    },
+    "optionSectionPlayerAndButtons": {
+        "message": "播放器和按钮区"
+    },
+    "optionSectionExtensionRelated": {
+        "message": "插件相关选项"
+    },
+    "advanceSkipNotice": {
+        "message": "提前显示“空降提醒弹窗”（仅启用＂自动跳过＂的片段）"
+    },
+    "skipNoticeDurationBefore": {
+        "message": "“空降提醒弹窗”提前显示时间（秒）："
+    },
+    "skipNoticeDurationBeforeDescription": {
+        "message": "提前提醒您跳过片段的弹窗的提前时间。"
+    },
+    "skipNoticeDuration": {
+        "message": "“空降提醒弹窗”跳过后或跳过提醒显示时间（秒）："
+    },
+    "skipNoticeDurationDescription": {
+        "message": "您跳过片段或者提醒您跳过片段的弹窗的显示时长。用于您对片段投票或跳过/取消跳过。\n手动跳过片段的提醒弹窗可能会显示更久。"
+    },
+    "languageSetting": {
+        "message": "界面语言"
+    },
+    "languageAuto": {
+        "message": "跟随浏览器"
+    },
+    "languageSettingDescription": {
+        "message": "手动切换扩展界面显示语言。切换后将自动刷新设置页；已打开的 Bilibili 页面刷新后生效。"
+    },
+    "save": {
+        "message": "保存"
+    },
+    "exportOptions": {
+        "message": "导入/导出所有选项"
+    },
+    "exportOtherData": {
+        "message": "导入/导出所有其他数据"
+    },
+    "exportOptionsCopy": {
+        "message": "编辑/复制"
+    },
+    "exportOptionsDownload": {
+        "message": "保存到文件"
+    },
+    "exportOptionsUpload": {
+        "message": "从文件加载"
+    },
+    "whatExportOptions": {
+        "message": "这是您所有设置的 JSON 格式。它包含了您的私人用户 ID ，所以您一定要谨慎的保管它。"
+    },
+    "whatExportOptionsJev": {
+        "message": "设置备份包含 Jev 的各项开关，但不包含 Jev API 密钥；密钥请自行保管，导入后需重新填写。"
+    },
+    "setOptions": {
+        "message": "设定选项"
+    },
+    "exportOptionsWarning": {
+        "message": "警告：更改选项是永久性的且可能破坏您安装的东西。您确定要这么做吗？请确保已备份旧文件以防万一。"
+    },
+    "incorrectlyFormattedOptions": {
+        "message": "此 JSON 格式不正确。您的选项尚未更改。"
+    },
+    "submit": {
+        "message": "提交"
+    },
+    "cancel": {
+        "message": "取消"
+    },
+    "preview": {
+        "message": "预览"
+    },
+    "unsubmitted": {
+        "message": "未提交"
+    },
+    "edit": {
+        "message": "编辑"
+    },
+    "copyDebugInformation": {
+        "message": "复制调试信息到剪贴板"
+    },
+    "copyDebugInformationFailed": {
+        "message": "复制到剪贴板失败"
+    },
+    "copyDebugInformationOptions": {
+        "message": "复制信息到剪贴板，在提交错误时提供给开发者。敏感信息如：您的用户ID、UP主白名单等已被删除。然而，它仍然包含诸如您的useragent、浏览器、操作系统和插件版本号等信息。"
+    },
+    "copyDebugInformationComplete": {
+        "message": "调试信息已复制到剪切板中。 您可以随意移除任何您不想分享的信息。请将其另存为 .txt 文件或粘贴到错误报告中。"
+    },
+    "keyAlreadyUsed": {
+        "message": "此快捷键已绑定到另一个动作。请选择其他快捷键。"
+    },
+    "generic_guideline1": {
+        "message": "包括衔接转场"
+    },
+    "generic_guideline2": {
+        "message": "跳过后的视频仍然流畅，就好像跳过的片段不存在一样"
+    },
+    "category_sponsor_guideline1": {
+        "message": "付费推广"
+    },
+    "category_sponsor_guideline2": {
+        "message": "捐款或自制周边不属于此项"
+    },
+    "category_selfpromo_guideline1": {
+        "message": "捐赠、会员和自制周边"
+    },
+    "category_selfpromo_guideline2": {
+        "message": "与视频无关的免费推广"
+    },
+    "category_selfpromo_guideline3": {
+        "message": "不是公司设计的产品和周边"
+    },
+    "category_exclusive_access_pill": {
+        "message": "此视频展示了UP主免费或获得补贴后使用的产品或者服务，包括软广、产品推广或者品牌推广",
+        "description": "此类别的简短描述"
+    },
+    "category_exclusive_access_guideline1": {
+        "message": "整个视频都在展示免费或获得补贴后使用的内容"
+    },
+    "category_interaction_guideline1": {
+        "message": "短暂提醒要点赞、投币或关注"
+    },
+    "category_interaction_guideline2": {
+        "message": "包括间接提醒评论和弹幕"
+    },
+    "category_interaction_guideline3": {
+        "message": "不应包含有意义的内容"
+    },
+    "category_intro_guideline1": {
+        "message": "不包含任何有意义的内容"
+    },
+    "category_intro_guideline2": {
+        "message": "不包括含有内容的转场"
+    },
+    "category_outro_guideline1": {
+        "message": "不应包含有意义的内容，即使致谢或片尾已经出现。"
+    },
+    "category_preview_guideline1": {
+        "message": "视频中稍后会出现的片段"
+    },
+    "category_preview_guideline2": {
+        "message": "往期视频的回顾总结"
+    },
+    "category_preview_guideline3": {
+        "message": "不含有新内容"
+    },
+    "category_filler_guideline1": {
+        "message": "拖时间/无意义笑话等离题片段"
+    },
+    "category_filler_guideline2": {
+        "message": "分心、花絮、重播"
+    },
+    "category_filler_guideline3": {
+        "message": "不需要理解主题的片段"
+    },
+    "category_music_offtopic_guideline1": {
+        "message": "不在官方版本中的部分"
+    },
+    "category_music_offtopic_guideline2": {
+        "message": "现场表演中的非音乐片段"
+    },
+    "category_poi_highlight_guideline1": {
+        "message": "大部分人想看的片段"
+    },
+    "category_poi_highlight_guideline2": {
+        "message": "可以帮助略过之前的内容"
+    },
+    "category_poi_highlight_guideline3": {
+        "message": "可以跳到标题或封面"
+    },
+    "category_padding_guideline1": {
+        "message": "视频开头或结尾的黑屏或无意义内容"
+    },
+    "category_padding_guideline2": {
+        "message": "搬运视频中与内容无关的填充画面"
+    },
+    "autoSkip": {
+        "message": "自动跳过"
+    },
+    "autoSkipOnMusicVideos": {
+        "message": "自动跳过所有音乐视频中的非音乐片段"
+    },
+    "danmakuOffsetMatchingRegexPattern": {
+        "message": "时间偏移匹配正则: "
+    },
+    "muteSegments": {
+        "message": "允许片段静音而不是跳过"
+    },
+    "fullVideoLabelsOnThumbnailsMode": {
+        "message": "当整个视频都是某一类别时，在视频卡片上 ",
+        "description": "Referring to the category pill that is shown on videos that are entirely sponsor or entirely selfpromo on recommended videos, in searches or on the homepage."
+    },
+    "chooseACategory": {
+        "message": "选择类别"
+    },
+    "channelDataNotFound": {
+        "message": "未检测到UP主ID。如果您正在使用嵌入式视频播放器，请到网站观看。也可能是网站更改了页面布局，如果您认为是此问题，请在此评论：",
+        "description": "This error appears in an alert when they try to whitelist a channel and the extension is unable to determine what channel they are looking at."
+    },
+    "enableSpeedUp": {
+        "message": "将跳过替换为倍速快进"
+    },
+    "whatEnableSpeedUp": {
+        "message": "启用后，自动跳过的片段将不会被直接跳过，而是以设定的倍速快速播放。快进过程中可照常观看内容，适合不想完全错过但希望快速略过的场景。"
+    },
+    "speedUpPlaybackRate": {
+        "message": "快进倍速"
+    },
+    "speedUpPlaybackRateDescription": {
+        "message": "设置快进时的播放倍速，范围 2x ~ 16x。例如 3x 表示以 3 倍速播放广告片段，结束后自动恢复原速。当前播放倍速与设置倍速相同时改为叠加快进（如当前 2x、设置 2x，则以 4x 快进）。拖动进度条或手动调整倍速会立即退出快进状态。"
+    },
+    "incorrectCategory": {
+        "message": "更改类别"
+    },
+    "multipleSegments": {
+        "message": "多个片段"
+    },
+    "darkModeOptionsPage": {
+        "message": "选项页面深色模式"
+    },
+    "CopyDownvoteButtonInfo": {
+        "message": "差评并创建本地副本供您再次提交"
+    },
+    "OpenCategoryWikiPage": {
+        "message": "打开此类别的百科页面。"
+    },
+    "CopyAndDownvote": {
+        "message": "复制并差评"
+    },
+    "ContinueVoting": {
+        "message": "继续投票"
+    },
+    "ChangeCategoryTooltip": {
+        "message": "这会立即应用到您所有的片段"
+    },
+    "hideSegment": {
+        "message": "隐藏片段"
+    },
+    "yearAbbreviation": {
+        "message": "年",
+        "description": "100y"
+    },
+    "dayAbbreviation": {
+        "message": "天",
+        "description": "100d"
+    },
+    "hourAbbreviation": {
+        "message": "小时",
+        "description": "100h"
+    },
+    "optionsTabBehavior": {
+        "message": "行为",
+        "description": "Appears in Options as a tab header for options related to categories and skipping behavior. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabInterface": {
+        "message": "界面",
+        "description": "Appears in Options as a tab header for options related to GUI and sounds. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabKeyBinds": {
+        "message": "快捷键",
+        "description": "Appears in Options as a tab header for keybinds. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabBackup": {
+        "message": "备份/恢复",
+        "description": "Appears in Options as a tab header for options related to saving/restoring your settings. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabAdvanced": {
+        "message": "其他",
+        "description": "Appears in Options as a tab header for advanced/niche options. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "noticeCollapseLabel": {
+        "message": "折叠提醒"
+    },
+    "noticeCollapseNever": {
+        "message": "不折叠"
+    },
+    "noticeFadeLabel": {
+        "message": "半透明提醒"
+    },
+    "noticeFadeNever": {
+        "message": "不透明"
+    },
+    "noticeAppearanceHandled": {
+        "message": "仅跳过或静音后"
+    },
+    "noticeAppearanceAll": {
+        "message": "所有提醒"
+    },
+    "unbind": {
+        "message": "解除绑定",
+        "description": "Unbind keyboard shortcut"
+    },
+    "notSet": {
+        "message": "未设置"
+    },
+    "change": {
+        "message": "更改"
+    },
+    "bilibiliKeybindWarning": {
+        "message": "这是网站内置的快捷方式。您确定要使用吗？"
+    },
+    "resetToDefault": {
+        "message": "重置所有设置"
+    },
+    "confirmResetToDefault": {
+        "message": "您确定要将所有设置重置为默认值吗？此操作无法撤销。统计数据、Jev API 密钥、识别日志和片段缓存会保留。"
+    },
+    "importSegments": {
+        "message": "导入片段"
+    },
+    "NoticeTimeAfterSkip": {
+        "message": "{seconds}秒",
+        "description": "This is used on the popup to show how much time left. It will look like \"5s\". The word {seconds} will be replaced, so keep it here. Translations should only change the \"s\""
+    },
+    "syncDisabledWarning": {
+        "message": "Warning: Extension storage has been disabled in your browser. Settings will not be saved if you try saving them."
+    },
+    "syncDisabledWarningDeArrow": {
+        "message": "DeArrow will not function without storage."
+    },
+    "syncDisabledFirefoxSuggestions": {
+        "message": "You can enable it by going to about:config and setting the value of \"webextensions.storage.sync.enabled\" to true."
+    },
+    "storageWriteFailed": {
+        "message": "扩展本地数据保存失败，您的修改可能未保存。浏览器错误："
+    },
+    "dynamicAndCommentSponsorBlocker": {
+        "message": "隐藏 动态主页/评论区 的商品链接"
+    },
+    "dynamicAndCommentSponsorWhitelistedChannels": {
+        "message": "无视您的白名单"
+    },
+    "whitelistManagement": {
+        "message": "白名单管理"
+    },
+    "whitelistCount": {
+        "message": "白名单中有 {0} 个UP主"
+    },
+    "whitelistCountZero": {
+        "message": "白名单为空"
+    },
+    "clearWhitelist": {
+        "message": "清空白名单"
+    },
+    "clearWhitelistConfirm": {
+        "message": "确定要清空所有白名单吗？"
+    },
+    "removeFromWhitelistConfirm": {
+        "message": "确定要将此UP主移出白名单吗？"
+    },
+    "whitelistUploaderName": {
+        "message": "UP主名称"
+    },
+    "whitelistUploaderId": {
+        "message": "UID"
+    },
+    "whitelistActions": {
+        "message": "操作"
+    },
+    "whitelistRemove": {
+        "message": "移除"
+    },
+    "whitelistEmptyHint": {
+        "message": "白名单为空，可以在视频页面添加UP主到白名单"
+    },
+    "whitelistUnknownUploader": {
+        "message": "未知UP主"
+    },
+    "lifecycleDebug": {
+        "message": "调试日志输出到控制台"
+    },
+    "lifecycleDebugDescription": {
+        "message": "关闭时仅在页面内存中保留日志；开启后会额外把生命周期和调试日志输出到控制台。"
+    },
+    "copyPageLogs": {
+        "message": "复制页面日志"
+    },
+    "copyPageLogsSuccess": {
+        "message": "已复制当前页面日志"
+    },
+    "copyPageLogsFailed": {
+        "message": "复制页面日志失败"
+    },
+    "previewIncludeOtherSegments": {
+        "message": "编辑预览时包含其他片段"
+    },
+    "category_jumpscare_guideline1": {
+        "message": "仅标注实际发生惊吓的区间，准确设置起止时间。"
+    },
+    "category_jumpscare_guideline2": {
+        "message": "不要将整段恐怖题材视频笼统标记为惊吓片段。"
+    },
+    "category_aigc_guideline1": {
+        "message": "整个视频的配音、文案或画面由 AI 生成"
+    },
+    "category_aigc_guideline2": {
+        "message": "仅标记整个视频，不标记视频中的片段"
+    },
+    "category_aigc_pill": {
+        "message": "整个视频大量使用 AI 工具制作或生成",
+        "description": "此类别的简短描述"
+    },
+    "jevTitle": {
+        "message": "Jev 广告识别"
+    },
+    "jevEnabled": {
+        "message": "启用自动识别"
+    },
+    "jevAutoSkip": {
+        "message": "自动跳过识别片段"
+    },
+    "jevLogEnabled": {
+        "message": "记录识别日志"
+    },
+    "jevCacheEnabled": {
+        "message": "启用片段缓存"
+    },
+    "jevApiKey": {
+        "message": "Jev API 密钥"
+    },
+    "jevApiKeyPlaceholder": {
+        "message": "填入 API 密钥"
+    },
+    "jevExportSummaryLogs": {
+        "message": "导出精简日志"
+    },
+    "jevExportFullLogs": {
+        "message": "导出完整现场 (.zip)"
+    },
+    "jevClearLogs": {
+        "message": "清空日志"
+    },
+    "jevLogsEmpty": {
+        "message": "暂无 Jev 日志可导出。"
+    },
+    "jevSummaryLogsExported": {
+        "message": "已导出 $1 条 Jev 精简日志。"
+    },
+    "jevFullLogsExported": {
+        "message": "已打包导出 $1 条 Jev 完整现场。"
+    },
+    "jevConfirmClearLogs": {
+        "message": "确定要清空全部 Jev 日志吗？此操作不可撤销。"
+    },
+    "jevLogsCleared": {
+        "message": "已清空全部 Jev 日志。"
+    },
+    "jevClearCache": {
+        "message": "清空片段缓存"
+    },
+    "jevConfirmClearCache": {
+        "message": "确定要清空全部 Jev 片段缓存吗？此操作不可撤销。"
+    },
+    "jevCacheCleared": {
+        "message": "已清空全部 Jev 片段缓存。"
+    }
+}

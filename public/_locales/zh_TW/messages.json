@@ -1,0 +1,720 @@
+{
+    "0": {
+        "message": "連接超時。請檢查您的網路連接。如果您的網路執行正常，則可能是伺服器當機。"
+    },
+    "skipResumeAction": {
+        "message": "暫停時進入片段，恢復播放後"
+    },
+    "speedUpResumeAction": {
+        "message": "快進過程中暫停，恢復播放後"
+    },
+    "expandSkipNotices": {
+        "message": "展開堆疊的提示"
+    },
+    "fullName": {
+        "message": "BiliJev",
+        "description": "Name of the extension."
+    },
+    "shortName": {
+        "message": "BiliJev"
+    },
+    "Description": {
+        "message": "純本機運行的 B 站商業贊助 AI 識別與跳過擴充功能（基於 Jev）。需自備 API 金鑰與非中國大陸 IP 網路環境（境內 IP 會返回 451）。",
+        "description": "Description of the extension."
+    },
+    "close": {
+        "message": "關閉"
+    },
+    "upvoteButtonInfo": {
+        "message": "給這個片段按讚"
+    },
+    "reportButtonInfo": {
+        "message": "回饋此片段錯誤。"
+    },
+    "Hide": {
+        "message": "不再顯示"
+    },
+    "unskip": {
+        "message": "取消跳過"
+    },
+    "reskip": {
+        "message": "重新跳過"
+    },
+    "unmute": {
+        "message": "取消靜音"
+    },
+    "paused": {
+        "message": "已暫停"
+    },
+    "manualPaused": {
+        "message": "計時器已停止"
+    },
+    "sponsorStart": {
+        "message": "片段現在開始"
+    },
+    "refreshSegments": {
+        "message": "重整片段"
+    },
+    "success": {
+        "message": "成功 ！"
+    },
+    "voted": {
+        "message": "已投票！"
+    },
+    "connectionError": {
+        "message": "連接錯誤。錯誤代碼： "
+    },
+    "openPopup": {
+        "message": "打開 BiliJev 跳出視窗"
+    },
+    "closePopup": {
+        "message": "關閉跳出視窗"
+    },
+    "whitelistChannel": {
+        "message": "將頻道列入白名單"
+    },
+    "removeFromWhitelist": {
+        "message": "將頻道移出白名單"
+    },
+    "pageNavigation": {
+        "message": "頁面導覽"
+    },
+    "Options": {
+        "message": "選項"
+    },
+    "showNotice": {
+        "message": "重新顯示跳過提醒"
+    },
+    "showSkipNotice": {
+        "message": "跳過片段時顯示提醒跳出視窗"
+    },
+    "setSkipShortcut": {
+        "message": "跳過片段",
+        "description": "Keybind label"
+    },
+    "setNextSegmentKeybind": {
+        "message": "跳轉至下一個標記片段"
+    },
+    "setPreviousSegmentKeybind": {
+        "message": "跳轉至上一個標記片段"
+    },
+    "timelineHoverJumpEnd": {
+        "message": "Shift+點擊跳至片段結尾"
+    },
+    "timelineHoverJumpPoi": {
+        "message": "Shift+點擊空降此處"
+    },
+    "setCloseSkipNoticeKeybind": {
+        "message": "關閉跳過通知",
+        "description": "Keybind label"
+    },
+    "keybindDescription": {
+        "message": "請按下想綁定的按鍵。如果您想使用組合快捷鍵，請勾選左側的選項。"
+    },
+    "disableSkipping": {
+        "message": "已啟用跳過"
+    },
+    "enableSkipping": {
+        "message": "已關閉跳過"
+    },
+    "errorCode": {
+        "message": "錯誤代碼： "
+    },
+    "skip": {
+        "message": "跳過"
+    },
+    "pauseSpeedUp": {
+        "message": "暫停快進"
+    },
+    "resumeSpeedUp": {
+        "message": "恢復快進"
+    },
+    "mute": {
+        "message": "靜音"
+    },
+    "full": {
+        "message": "整個影片",
+        "description": "Used for the name of the option to label an entire video as sponsor or self promotion."
+    },
+    "skip_category": {
+        "message": "跳過{0}？"
+    },
+    "mute_category": {
+        "message": "要靜音 {0} 嗎?"
+    },
+    "skip_to_category": {
+        "message": "要跳到 {0} 嗎?",
+        "description": "Used for skipping to things (Skip to Highlight)"
+    },
+    "autoSkipped": {
+        "message": "{0} 準備跳過",
+        "description": "Example: Ready Sponsor Skipped"
+    },
+    "autoMuted": {
+        "message": "{0} 準備靜音",
+        "description": "Example: Ready Sponsor Muted"
+    },
+    "skipped": {
+        "message": "{0} 已跳過",
+        "description": "Example: Sponsor Skipped"
+    },
+    "muted": {
+        "message": "{0} 已靜音",
+        "description": "Example: Sponsor Muted"
+    },
+    "skipped_to_category": {
+        "message": "已跳至 {0}",
+        "description": "Used for skipping to things (Skipped to Highlight)"
+    },
+    "audioNotification": {
+        "message": "跳過時音訊通知"
+    },
+    "audioNotificationDescription": {
+        "message": "在跳過片段時播放聲音。如果停用（或停用自動跳過），則不會播放聲音。"
+    },
+    "customSkipSound": {
+        "message": "自訂跳過提示音"
+    },
+    "customSkipSoundDescription": {
+        "message": "自動跳過片段時播放你自己的音效檔案，代替預設提示音。請選擇不超過 2MB 且不超過 10 秒的音訊檔案。"
+    },
+    "customSkipSoundChoose": {
+        "message": "選擇音效檔案"
+    },
+    "customSkipSoundPlay": {
+        "message": "試聽"
+    },
+    "customSkipSoundStop": {
+        "message": "停止"
+    },
+    "customSkipSoundReset": {
+        "message": "恢復預設"
+    },
+    "customSkipSoundEnabled": {
+        "message": "自訂音效：$SOUND_NAME$",
+        "placeholders": {
+            "sound_name": {
+                "content": "$1"
+            }
+        }
+    },
+    "customSkipSoundDefault": {
+        "message": "目前使用預設提示音"
+    },
+    "customSkipSoundTooLarge": {
+        "message": "所選檔案過大，請選擇不超過 2MB 的音訊檔案。"
+    },
+    "customSkipSoundTooLong": {
+        "message": "所選音效超過 $MAX_SECONDS$ 秒，請更換更短的檔案。",
+        "placeholders": {
+            "max_seconds": {
+                "content": "$1"
+            }
+        }
+    },
+    "customSkipSoundInvalid": {
+        "message": "所選檔案無法作為音訊解碼，請更換檔案。"
+    },
+    "skipSoundVolume": {
+        "message": "提示音音量"
+    },
+    "skipSoundVolumeDescription": {
+        "message": "跳過提示音的播放音量（0-100%）。試聽與實際跳過時使用相同音量。"
+    },
+    "skipSoundFade": {
+        "message": "提示音淡出"
+    },
+    "skipSoundFadeDescription": {
+        "message": "音效播放到指定進度後逐漸淡出到靜音（如 75% 表示最後 25% 淡出）。100% 表示不淡出。試聽與實際跳過時使用相同淡出。"
+    },
+    "showTimeWithSkips": {
+        "message": "顯示減去可跳片段後的影片時長"
+    },
+    "showTimeWithSkipsDescription": {
+        "message": "此時間位於進度條下方的目前時間旁邊，用括號框住。 顯示的是影片減去所有可跳片段後的時間，可跳片段包括標記為「在進度條中顯示」的片段。"
+    },
+    "minsLower": {
+        "message": "分鐘"
+    },
+    "projectRepo": {
+        "message": "項目程式碼"
+    },
+    "statusReminder": {
+        "message": "請稍後重試，或在擴充功能設定中檢查伺服器連線狀態。"
+    },
+    "createdBy": {
+        "message": "建立者"
+    },
+    "minDuration": {
+        "message": "最小片段時長(秒)："
+    },
+    "minDurationDescription": {
+        "message": "短於設定值的片段將不會被跳過或顯示在播放器中。"
+    },
+    "enableSkipOnSeekToSegment": {
+        "message": "快進到片段中間時仍然跳過"
+    },
+    "whatSkipOnSeekToSegment": {
+        "message": "啟用後，當您透過方向鍵快進跳過了廣告片段的開頭、但仍處於片段中間時，外掛依然會自動跳過該片段。"
+    },
+    "optionSectionSkipNotice": {
+        "message": "跳過提醒跳出視窗"
+    },
+    "optionSectionPlayerAndButtons": {
+        "message": "播放器和按鈕"
+    },
+    "optionSectionExtensionRelated": {
+        "message": "外掛程式相關選項"
+    },
+    "advanceSkipNotice": {
+        "message": "提前顯示跳過提醒視窗（僅啟用「自動跳過」的片段）"
+    },
+    "skipNoticeDurationBefore": {
+        "message": "跳過提醒提前跳出視窗時間（秒）："
+    },
+    "skipNoticeDurationBeforeDescription": {
+        "message": "跳過提醒提前跳出視窗的提前時常。"
+    },
+    "skipNoticeDuration": {
+        "message": "跳過後或跳過提醒顯示時間（秒）："
+    },
+    "skipNoticeDurationDescription": {
+        "message": "您跳過片段或者跳過提醒跳出視窗的顯示時常。用於您對片段進行投票或者跳過/取消跳過。\n手動跳過的提醒可能會顯示更久。"
+    },
+    "languageSetting": {
+        "message": "介面語言"
+    },
+    "languageAuto": {
+        "message": "跟隨瀏覽器"
+    },
+    "languageSettingDescription": {
+        "message": "手動切換擴充功能介面顯示語言。切換後將自動重新整理設定頁；已開啟的 Bilibili 頁面重新整理後生效。"
+    },
+    "save": {
+        "message": "儲存"
+    },
+    "exportOptions": {
+        "message": "匯入/匯出所有選項"
+    },
+    "exportOtherData": {
+        "message": "匯入/匯出所有其他資料"
+    },
+    "exportOptionsCopy": {
+        "message": "編輯/複製"
+    },
+    "exportOptionsDownload": {
+        "message": "儲存到文件"
+    },
+    "exportOptionsUpload": {
+        "message": "從文件載入"
+    },
+    "whatExportOptions": {
+        "message": "這是您所有設置的 JSON 格式。它包含了您的私人使用者 ID ，所以您一定要謹慎的保管它。"
+    },
+    "whatExportOptionsJev": {
+        "message": "設定備份包含 Jev 的各項開關，但不包含 Jev API 金鑰；金鑰請自行保管，匯入後需重新填寫。"
+    },
+    "setOptions": {
+        "message": "設定選項"
+    },
+    "exportOptionsWarning": {
+        "message": "警告：更改選項是永久性的且可能破壞您安裝的東西。您確定要這麼做嗎？請確保已備份舊文件以防萬一。"
+    },
+    "incorrectlyFormattedOptions": {
+        "message": "此 JSON 格式不正確。您的選項尚未更改。"
+    },
+    "submit": {
+        "message": "提交"
+    },
+    "cancel": {
+        "message": "取消"
+    },
+    "preview": {
+        "message": "預覽"
+    },
+    "unsubmitted": {
+        "message": "未提交"
+    },
+    "edit": {
+        "message": "編輯"
+    },
+    "copyDebugInformation": {
+        "message": "複製除錯資訊到剪貼簿"
+    },
+    "copyDebugInformationFailed": {
+        "message": "複製到剪貼簿失敗"
+    },
+    "copyDebugInformationOptions": {
+        "message": "複製資訊到剪貼簿，在提交錯誤時提供給開發者。敏感資訊如：您的使用者ID、頻道白名單等已被刪除。然而，它仍然包含諸如您的UserAgent、瀏覽器、作業系統和外掛程式版本號等資訊。"
+    },
+    "copyDebugInformationComplete": {
+        "message": "除錯資訊已複製到剪貼簿中。 您可以隨意移除任何您不想分享的資訊。請將其另存為 .txt 文件或貼到錯誤報告中。"
+    },
+    "keyAlreadyUsed": {
+        "message": "此快捷鍵已綁定到另一個動作。請選擇其他快捷鍵。"
+    },
+    "generic_guideline1": {
+        "message": "包括銜接轉場"
+    },
+    "generic_guideline2": {
+        "message": "跳過後的影片仍然流暢，就好像跳過的片段不存在一樣"
+    },
+    "category_sponsor_guideline1": {
+        "message": "付費推廣"
+    },
+    "category_sponsor_guideline2": {
+        "message": "捐款或自製周邊不屬於此項"
+    },
+    "category_selfpromo_guideline1": {
+        "message": "捐贈、會員和自製周邊"
+    },
+    "category_selfpromo_guideline2": {
+        "message": "與影片無關的免費推廣"
+    },
+    "category_selfpromo_guideline3": {
+        "message": "不是公司設計的產品和周邊"
+    },
+    "category_exclusive_access_pill": {
+        "message": "此影片展示了創作者免費或獲得補助使用的產品、服務或場地",
+        "description": "此類別的簡短描述"
+    },
+    "category_exclusive_access_guideline1": {
+        "message": "整個影片都在展示免費或獲得補助使用的內容"
+    },
+    "category_interaction_guideline1": {
+        "message": "短暫提醒要按讚、投幣或關注"
+    },
+    "category_interaction_guideline2": {
+        "message": "包括間接提醒評論和彈幕"
+    },
+    "category_interaction_guideline3": {
+        "message": "不應包含有意義的內容"
+    },
+    "category_intro_guideline1": {
+        "message": "不包含任何有意義的內容"
+    },
+    "category_intro_guideline2": {
+        "message": "不包括含有內容的轉場"
+    },
+    "category_outro_guideline1": {
+        "message": "不應包含有意義的內容，即使致謝或片尾已經出現。"
+    },
+    "category_preview_guideline1": {
+        "message": "影片中稍後會出現的片段"
+    },
+    "category_preview_guideline2": {
+        "message": "往期影片的回顧總結"
+    },
+    "category_preview_guideline3": {
+        "message": "不含有新內容"
+    },
+    "category_filler_guideline1": {
+        "message": "拖時間/無意義笑話等離題片段"
+    },
+    "category_filler_guideline2": {
+        "message": "分心、花絮、重播"
+    },
+    "category_filler_guideline3": {
+        "message": "不需要理解主題的片段"
+    },
+    "category_music_offtopic_guideline1": {
+        "message": "不在官方版本中的部分"
+    },
+    "category_music_offtopic_guideline2": {
+        "message": "現場表演中的非音樂片段"
+    },
+    "category_poi_highlight_guideline1": {
+        "message": "大部分人想看的片段"
+    },
+    "category_poi_highlight_guideline2": {
+        "message": "可以幫助略過之前的內容"
+    },
+    "category_poi_highlight_guideline3": {
+        "message": "可以跳到標題或封面"
+    },
+    "category_padding_guideline1": {
+        "message": "影片開頭或結尾的黑屏或無意義內容"
+    },
+    "category_padding_guideline2": {
+        "message": "搬運影片中與內容無關的填充畫面"
+    },
+    "autoSkip": {
+        "message": "自動跳過"
+    },
+    "autoSkipOnMusicVideos": {
+        "message": "自動跳過所有音樂影片中的非音樂片段"
+    },
+    "danmakuOffsetMatchingRegexPattern": {
+        "message": "時間偏移匹配正則: "
+    },
+    "muteSegments": {
+        "message": "允許片段靜音而不是跳過"
+    },
+    "fullVideoLabelsOnThumbnailsMode": {
+        "message": "當整個影片都是某一類別時在影片卡片上? "
+    },
+    "chooseACategory": {
+        "message": "選擇類別"
+    },
+    "channelDataNotFound": {
+        "message": "未檢測到頻道ID。如果您正在使用嵌入式影片播放器，請到網站觀看。也可能是网站更改了頁面布局，如果您認為是此問題，請在此評論：",
+        "description": "This error appears in an alert when they try to whitelist a channel and the extension is unable to determine what channel they are looking at."
+    },
+    "enableSpeedUp": {
+        "message": "將跳過替換為倍速快進"
+    },
+    "whatEnableSpeedUp": {
+        "message": "啟用後，自動跳過的片段將不會被直接跳過，而是以設定的倍速快速播放。快進過程中可照常觀看內容，適合不想完全錯過但希望快速略過的場景。"
+    },
+    "speedUpPlaybackRate": {
+        "message": "快進倍速"
+    },
+    "speedUpPlaybackRateDescription": {
+        "message": "設定快進時的播放倍速，範圍 2x ~ 16x。例如 3x 表示以 3 倍速播放廣告片段，結束後自動恢復原速。當前播放倍速與設定倍速相同時改為疊加快進（如當前 2x、設定 2x，則以 4x 快進）。拖動進度條或手動調整倍速會立即退出快進狀態。"
+    },
+    "incorrectCategory": {
+        "message": "更改類別"
+    },
+    "multipleSegments": {
+        "message": "多個片段"
+    },
+    "darkModeOptionsPage": {
+        "message": "選項頁面深色模式"
+    },
+    "CopyDownvoteButtonInfo": {
+        "message": "倒讚並建立本機副本供您再次提交"
+    },
+    "OpenCategoryWikiPage": {
+        "message": "打開此類別的百科頁面。"
+    },
+    "CopyAndDownvote": {
+        "message": "複製並倒讚"
+    },
+    "ContinueVoting": {
+        "message": "繼續投票"
+    },
+    "ChangeCategoryTooltip": {
+        "message": "這會立即應用到您所有的片段"
+    },
+    "hideSegment": {
+        "message": "隱藏片段"
+    },
+    "yearAbbreviation": {
+        "message": "年",
+        "description": "100y"
+    },
+    "dayAbbreviation": {
+        "message": "天",
+        "description": "100d"
+    },
+    "hourAbbreviation": {
+        "message": "小時",
+        "description": "100h"
+    },
+    "optionsTabBehavior": {
+        "message": "行為",
+        "description": "Appears in Options as a tab header for options related to categories and skipping behavior. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabInterface": {
+        "message": "介面",
+        "description": "Appears in Options as a tab header for options related to GUI and sounds. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabKeyBinds": {
+        "message": "快捷鍵",
+        "description": "Appears in Options as a tab header for keybinds. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabBackup": {
+        "message": "備份/復原",
+        "description": "Appears in Options as a tab header for options related to saving/restoring your settings. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabAdvanced": {
+        "message": "其他",
+        "description": "Appears in Options as a tab header for advanced/niche options. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "noticeCollapseLabel": {
+        "message": "摺疊提醒"
+    },
+    "noticeCollapseNever": {
+        "message": "不摺疊"
+    },
+    "noticeFadeLabel": {
+        "message": "半透明提醒"
+    },
+    "noticeFadeNever": {
+        "message": "不透明"
+    },
+    "noticeAppearanceHandled": {
+        "message": "僅跳過或靜音後"
+    },
+    "noticeAppearanceAll": {
+        "message": "所有提醒"
+    },
+    "unbind": {
+        "message": "解除綁定",
+        "description": "Unbind keyboard shortcut"
+    },
+    "notSet": {
+        "message": "未設定"
+    },
+    "change": {
+        "message": "更改"
+    },
+    "bilibiliKeybindWarning": {
+        "message": "這是网站內建的捷徑。您確定要使用嗎？"
+    },
+    "resetToDefault": {
+        "message": "重設所有設定"
+    },
+    "confirmResetToDefault": {
+        "message": "您確定要將所有設定重設為預設值嗎？此操作無法復原。統計資料、Jev API 金鑰、辨識日誌和片段快取會保留。"
+    },
+    "importSegments": {
+        "message": "匯入片段"
+    },
+    "NoticeTimeAfterSkip": {
+        "message": "{seconds}秒",
+        "description": "This is used on the popup to show how much time left. It will look like \"5s\". The word {seconds} will be replaced, so keep it here. Translations should only change the \"s\""
+    },
+    "syncDisabledWarning": {
+        "message": "警告：您的瀏覽器已停用擴充功能儲存功能。如果您嘗試儲存設定，這些設定將無法被儲存。"
+    },
+    "syncDisabledWarningDeArrow": {
+        "message": "DeArrow 在沒有儲存功能的情況下將無法運作。"
+    },
+    "syncDisabledFirefoxSuggestions": {
+        "message": "您可以通過前往 about:config 並將 \"webextensions.storage.sync.enabled\" 的值設為 true 來啟用它。"
+    },
+    "storageWriteFailed": {
+        "message": "擴充功能本機資料儲存失敗，您的變更可能未儲存。瀏覽器錯誤："
+    },
+    "dynamicAndCommentSponsorBlocker": {
+        "message": "隱藏 動態首頁/評論區 的廣告"
+    },
+    "dynamicAndCommentSponsorWhitelistedChannels": {
+        "message": "無視您的白名單"
+    },
+    "whitelistManagement": {
+        "message": "白名單管理"
+    },
+    "whitelistCount": {
+        "message": "白名單中有 {0} 個UP主"
+    },
+    "whitelistCountZero": {
+        "message": "白名單為空"
+    },
+    "clearWhitelist": {
+        "message": "清空白名單"
+    },
+    "clearWhitelistConfirm": {
+        "message": "確定要清空所有白名單嗎？"
+    },
+    "removeFromWhitelistConfirm": {
+        "message": "確定要將此UP主移出白名單嗎？"
+    },
+    "whitelistUploaderName": {
+        "message": "UP主名稱"
+    },
+    "whitelistUploaderId": {
+        "message": "UID"
+    },
+    "whitelistActions": {
+        "message": "操作"
+    },
+    "whitelistRemove": {
+        "message": "移除"
+    },
+    "whitelistEmptyHint": {
+        "message": "白名單為空，可以在影片頁面新增UP主到白名單"
+    },
+    "whitelistUnknownUploader": {
+        "message": "未知UP主"
+    },
+    "lifecycleDebug": {
+        "message": "將除錯日誌輸出到控制台"
+    },
+    "lifecycleDebugDescription": {
+        "message": "關閉時僅在頁面記憶體中保留日誌；開啟後會額外把生命週期與除錯日誌輸出到控制台。"
+    },
+    "copyPageLogs": {
+        "message": "複製頁面日誌"
+    },
+    "copyPageLogsSuccess": {
+        "message": "已複製目前頁面日誌"
+    },
+    "copyPageLogsFailed": {
+        "message": "複製頁面日誌失敗"
+    },
+    "previewIncludeOtherSegments": {
+        "message": "編輯預覽時包含其他片段"
+    },
+    "category_jumpscare_guideline1": {
+        "message": "僅標註實際發生驚嚇的區間，準確設定起止時間。"
+    },
+    "category_jumpscare_guideline2": {
+        "message": "不要將整段恐怖題材影片籠統標記為驚嚇片段。"
+    },
+    "category_aigc_guideline1": {
+        "message": "整個影片的配音、文案或畫面由 AI 生成"
+    },
+    "category_aigc_guideline2": {
+        "message": "僅標記整個影片，不標記影片中的片段"
+    },
+    "category_aigc_pill": {
+        "message": "整個影片大量使用 AI 工具製作或生成",
+        "description": "此類別的簡短描述"
+    },
+    "jevTitle": {
+        "message": "Jev 廣告識別"
+    },
+    "jevEnabled": {
+        "message": "啟用自動識別"
+    },
+    "jevAutoSkip": {
+        "message": "自動跳過識別片段"
+    },
+    "jevLogEnabled": {
+        "message": "記錄識別日誌"
+    },
+    "jevCacheEnabled": {
+        "message": "啟用片段快取"
+    },
+    "jevApiKey": {
+        "message": "Jev API 金鑰"
+    },
+    "jevApiKeyPlaceholder": {
+        "message": "填入 API 金鑰"
+    },
+    "jevExportSummaryLogs": {
+        "message": "匯出精簡日誌"
+    },
+    "jevExportFullLogs": {
+        "message": "匯出完整現場 (.zip)"
+    },
+    "jevClearLogs": {
+        "message": "清空日誌"
+    },
+    "jevLogsEmpty": {
+        "message": "目前沒有可匯出的 Jev 日誌。"
+    },
+    "jevSummaryLogsExported": {
+        "message": "已匯出 $1 筆 Jev 精簡日誌。"
+    },
+    "jevFullLogsExported": {
+        "message": "已打包匯出 $1 筆 Jev 完整現場。"
+    },
+    "jevConfirmClearLogs": {
+        "message": "確定要清空全部 Jev 日誌嗎？此操作無法復原。"
+    },
+    "jevLogsCleared": {
+        "message": "已清空全部 Jev 日誌。"
+    },
+    "jevClearCache": {
+        "message": "清空片段快取"
+    },
+    "jevConfirmClearCache": {
+        "message": "確定要清空全部 Jev 片段快取嗎？此操作無法復原。"
+    },
+    "jevCacheCleared": {
+        "message": "已清空全部 Jev 片段快取。"
+    }
+}

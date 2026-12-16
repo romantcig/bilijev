@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>隐私政策 / Privacy Policy - BiliJev</title>
+    <style>
+        body {
+            max-width: 820px;
+            margin: 40px auto;
+            padding: 0 20px 60px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            line-height: 1.75;
+            color: #1f2328;
+            background: #ffffff;
+        }
+        h1, h2 {
+            color: #0d1117;
+        }
+        h2 {
+            margin-top: 28px;
+            border-bottom: 1px solid #d0d7de;
+            padding-bottom: 6px;
+        }
+        code {
+            background: #f6f8fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.92em;
+        }
+        a {
+            color: #0969da;
+        }
+        .meta {
+            color: #57606a;
+            font-size: 0.95em;
+        }
+        hr {
+            margin: 40px 0;
+            border: 0;
+            border-top: 1px solid #d0d7de;
+        }
+    </style>
+</head>
+<body>
+    <h1>隐私政策（BiliJev）</h1>
+    <p class="meta">最后更新日期：2026-12-16</p>
+
+    <p>
+        BiliJev 是一款开源浏览器扩展，用于在 Bilibili 视频页面本地识别商业赞助片段并执行跳过、着色与提示。本扩展不连接原版社区众包片段服务器，扩展本身不包含任何开发者运营的后端服务。
+    </p>
+
+    <h2>1. 存储在您浏览器本地的数据</h2>
+    <ul>
+        <li><strong>扩展配置与偏好</strong>：跳过分类、快捷键、UP 主白名单、界面语言与 Jev 开关保存于浏览器的 <code>storage.local</code> / <code>storage.sync</code>。需要跨设备同步的配置不包含 API 密钥。</li>
+        <li><strong>Jev API 密钥</strong>：您自行填写的 TypeSafe API 密钥仅保存在本机 <code>storage.local</code>，导出备份时会被排除，界面中只显示末 4 位。</li>
+        <li><strong>识别日志与片段缓存</strong>：识别过程记录的视频标题、字幕、弹幕与请求轨迹保存在扩展 IndexedDB（<code>bili-jev</code>）中；较旧的日志会自动压缩为摘要，识别结果缓存 7 天后失效。您可以随时在设置页导出或清空。</li>
+    </ul>
+
+    <h2>2. 与外部服务通信的数据</h2>
+    <ul>
+        <li><strong>Bilibili 接口</strong>：扩展读取播放器返回的视频信息与字幕轨道列表，并从 Bilibili 字幕 CDN（<code>*.hdslb.com</code>）拉取字幕正文、从弹幕接口拉取分段弹幕，用于识别片段。</li>
+        <li><strong>TypeSafe AI（Jev）</strong>：当您启用识别并填写 API 密钥后，扩展会把用于判断的视频标题、字幕文本、弹幕线索及问题发送至 <code>https://api.typesafe.ai/v1/systemone</code>，并附带您的 API 密钥用于鉴权。这些内容由 TypeSafe 处理，适用其自身的服务条款与隐私政策；扩展不内置也不中转任何密钥或额度。</li>
+        <li><strong>不连接社区服务器</strong>：扩展不会向 SponsorBlock / BilibiliSponsorBlock 众包服务器拉取片段，也不会上传您的跳过记录、提交或投票。</li>
+    </ul>
+
+    <h2>3. 浏览器权限说明</h2>
+    <ul>
+        <li><code>storage</code>：保存扩展配置、日志与片段缓存。</li>
+        <li><code>alarms</code>：按设定周期执行后台任务。</li>
+        <li><code>scripting</code>：在 Bilibili 视频页面中与播放器脚本协作，渲染进度条片段与提示。</li>
+        <li><code>webNavigation</code>（可选权限）：用于页面切换时的状态同步，不记录或上传浏览历史。</li>
+        <li><code>https://*.bilibili.com/*</code>、<code>https://*.hdslb.com/*</code>：读取 Bilibili 页面与字幕、弹幕数据。</li>
+        <li><code>https://api.typesafe.ai/*</code>：调用 Jev 识别接口。</li>
+        <li><code>*://*/*</code>（可选主机权限）：安装时不请求，仅在您主动操作需要访问额外站点时按域名申请授权。</li>
+    </ul>
+
+    <h2>4. 我们不收集的数据</h2>
+    <ul>
+        <li>不收集您的 Bilibili 账号密码、登录 Cookie、手机号、邮箱、支付信息或实名身份数据。</li>
+        <li>不向第三方广告商或数据经纪商出售、出租或共享用户数据。</li>
+        <li>不植入第三方统计或广告追踪脚本。</li>
+    </ul>
+
+    <h2>5. 您的控制权</h2>
+    <p>
+        您可以随时在扩展设置页修改或重置配置、清空日志与片段缓存、导出日志，或卸载扩展以移除全部本地数据。
+    </p>
+
+    <h2>6. 联系方式</h2>
+    <p>
+        如对本隐私政策有任何疑问，请通过 GitHub 仓库 Issues 联系我们：
+        <a href="https://github.com/romantcig/bilijev/issues" target="_blank" rel="noopener noreferrer">
+            https://github.com/romantcig/bilijev/issues
+        </a>
+    </p>
+
+    <hr />
+
+    <h1>Privacy Policy (BiliJev)</h1>
+    <p class="meta">Last updated: December 16, 2026</p>
+
+    <p>
+        BiliJev is an open-source browser extension that detects commercial sponsorship segments on Bilibili video pages locally and skips or highlights them. The extension does not connect to the original community segment servers and does not rely on any developer-operated backend.
+    </p>
+
+    <h2>1. Data Stored Locally in Your Browser</h2>
+    <ul>
+        <li><strong>Extension Settings</strong>: Skip categories, keybinds, uploader whitelist, interface language, and Jev toggles are stored in <code>storage.local</code> / <code>storage.sync</code>. Settings synced across devices exclude the API key.</li>
+        <li><strong>Jev API Key</strong>: The TypeSafe API key you enter is stored only in <code>storage.local</code> on this device, excluded from exported backups, and masked in the UI except for its last 4 characters.</li>
+        <li><strong>Detection Logs and Segment Cache</strong>: Video titles, subtitles, danmaku, and request traces are stored in the extension IndexedDB (<code>bili-jev</code>). Older logs are compacted into summaries automatically and cached detection results expire after 7 days. You can export or clear them at any time in Options.</li>
+    </ul>
+
+    <h2>2. Data Sent to External Services</h2>
+    <ul>
+        <li><strong>Bilibili Endpoints</strong>: The extension reads video metadata and subtitle track lists exposed to the page, fetches subtitle text from Bilibili subtitle CDNs (<code>*.hdslb.com</code>), and requests segmented danmaku from Bilibili endpoints for detection.</li>
+        <li><strong>TypeSafe AI (Jev)</strong>: When detection is enabled and an API key is configured, the extension sends video titles, subtitle text, danmaku signals, and questions used for classification to <code>https://api.typesafe.ai/v1/systemone</code>, authenticated with your API key. This data is processed by TypeSafe under its own terms and privacy policy. The extension does not bundle or proxy keys or quotas.</li>
+        <li><strong>No Community Servers</strong>: The extension does not fetch segments from SponsorBlock / BilibiliSponsorBlock community servers, nor does it upload skip records, submissions, or votes.</li>
+    </ul>
+
+    <h2>3. Browser Permissions Explanation</h2>
+    <ul>
+        <li><code>storage</code>: Stores extension settings, logs, and the segment cache.</li>
+        <li><code>alarms</code>: Runs scheduled background tasks.</li>
+        <li><code>scripting</code>: Coordinates with Bilibili video page scripts to render timeline highlights and notices.</li>
+        <li><code>webNavigation</code> (optional): Synchronizes state when navigating between pages; it does not record or upload browsing history.</li>
+        <li><code>https://*.bilibili.com/*</code>, <code>https://*.hdslb.com/*</code>: Reads Bilibili pages and subtitle/danmaku data.</li>
+        <li><code>https://api.typesafe.ai/*</code>: Calls the Jev detection API.</li>
+        <li><code>*://*/*</code> (optional): Never requested at install time; requested per origin only when your explicit actions require access to additional sites.</li>
+    </ul>
+
+    <h2>4. Data We Do NOT Collect</h2>
+    <ul>
+        <li>We do not collect Bilibili account passwords, cookies, phone numbers, emails, payment information, or real-world identity data.</li>
+        <li>We do not sell, rent, or share user data with third-party advertisers or data brokers.</li>
+        <li>We do not embed third-party analytics or ad-tracking scripts.</li>
+    </ul>
+
+    <h2>5. User Control</h2>
+    <p>
+        You can change or reset all settings, clear logs and the segment cache, export logs, or uninstall the extension to remove all local data at any time from the Options page.
+    </p>
+
+    <h2>6. Contact Us</h2>
+    <p>
+        If you have any questions about this Privacy Policy, please open an issue on GitHub:
+        <a href="https://github.com/romantcig/bilijev/issues" target="_blank" rel="noopener noreferrer">
+            https://github.com/romantcig/bilijev/issues
+        </a>
+    </p>
+</body>
+</html>

@@ -1,0 +1,85 @@
+name: 问题反馈
+description: 提交您在使用 BiliJev 时遇到的 Bug 或错误
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先确认使用的是最新构建版本，并填写浏览器、插件版本与安装方式。自行修改过的版本请先确认问题能否在原始构建上复现。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 简要描述您遇到的 Bug 或错误
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 请提供详细的复现步骤
+      placeholder: |
+        1. 打开网址：
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期表现
+      description: 描述您期望的正确表现
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际表现
+      description: 描述目前实际出现的错误或不符合预期的行为
+    validations:
+      required: true
+  - type: dropdown
+    id: install-source
+    attributes:
+      label: 安装来源
+      options:
+        - GitHub Release
+        - 本地构建
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: extension-version
+    attributes:
+      label: 插件版本
+      description: 扩展管理页面或弹窗中显示的版本号
+      placeholder: "例如：0.1.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: 浏览器
+      options:
+        - Chrome
+        - Edge
+        - Firefox
+        - Safari
+        - 其他 Chromium 内核浏览器
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 操作系统 / 浏览器版本
+      placeholder: "例如：Windows 11 / Chrome 130"
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他信息
+      description: 补充任何相关信息、截图或导出日志

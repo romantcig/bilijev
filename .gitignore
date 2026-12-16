@@ -1,0 +1,16 @@
+config.json
+*.md
+ignored
+.idea/
+node_modules
+web-ext-artifacts
+.vscode/
+dist/
+safari/
+tmp/
+.DS_Store
+.workbuddy/
+ci/invidious_instances.json
+ci/piped_instances.json
+test-results
+playwright-report/

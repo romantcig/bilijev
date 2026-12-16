@@ -1,0 +1,1059 @@
+/* Popup styles — Modern Bilibili dark-first design system with full light theme support */
+
+:root {
+	--sb-main-font-family: "PingFang SC", HarmonyOS_Regular, "Helvetica Neue", "Microsoft YaHei", sans-serif;
+	--sb-main-bg-color: #111216;
+	--sb-surface: #1a1c22;
+	--sb-grey-bg-color: #23262f;
+	--sb-control-hover: #2b2f3a;
+	--sb-border: #2b2f3a;
+	--sb-main-fg-color: #f3f4f6;
+	--sb-grey-fg-color: #9aa0ad;
+	--sb-red-bg-color: #fb7299;
+	--sb-accent: #fb7299;
+	--sb-accent-hover: #ff85a7;
+	--sb-accent-soft: rgba(251, 114, 153, 0.14);
+	--sb-cyan: #00aeec;
+	--sb-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+	--sb-color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+	--sb-main-bg-color: #f5f6f8;
+	--sb-surface: #ffffff;
+	--sb-grey-bg-color: #f0f2f5;
+	--sb-control-hover: #e6e9ef;
+	--sb-border: #e3e5ea;
+	--sb-main-fg-color: #18191c;
+	--sb-grey-fg-color: #61666d;
+	--sb-red-bg-color: #e85382;
+	--sb-accent: #e85382;
+	--sb-accent-hover: #fb7299;
+	--sb-accent-soft: rgba(251, 114, 153, 0.1);
+	--sb-cyan: #0086b3;
+	--sb-card-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+	--sb-color-scheme: light;
+}
+
+.extension-update-notice {
+	margin: 10px 12px 4px;
+	padding: 8px 12px;
+	border: 1px solid var(--sb-accent);
+	background: var(--sb-accent-soft);
+	border-radius: 10px;
+	font-size: 12.5px;
+	text-align: left;
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+}
+
+input,
+button,
+textarea,
+select {
+	font: inherit;
+}
+
+/*
+ * Generic utilities
+ */
+.grey-text {
+	color: var(--sb-grey-fg-color);
+}
+.white-text {
+	color: var(--sb-main-fg-color);
+}
+.sbHeader {
+	font-size: 14px;
+	font-weight: 600;
+	text-align: left;
+	margin: 0;
+	color: var(--sb-main-fg-color);
+}
+#sponsorBlockPopupBody .u-mZ {
+	margin: 0 !important;
+	position: relative;
+}
+
+#sponsorBlockPopupBody .hidden,
+#sponsorBlockPopupBody .sbhidden {
+	display: none !important;
+}
+
+/*
+ * <button> elements that have icons
+ */
+#setUsernameButton,
+#copyUserID,
+#submitUsername {
+	color: var(--sb-main-fg-color);
+	background: transparent;
+	width: fit-content;
+	padding: 4px;
+	border: none;
+	border-radius: 6px;
+	transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+#setUsernameButton:hover,
+#copyUserID:hover,
+#submitUsername:hover {
+	background: var(--sb-grey-bg-color);
+}
+
+/* Light theme support for white-stroked monochrome icons inside popup */
+:root[data-theme="light"] #setUsernameButton img,
+:root[data-theme="light"] #copyUserID img,
+:root[data-theme="light"] #submitUsername img,
+:root[data-theme="light"] .sbControlsMenu-item img,
+:root[data-theme="light"] #issueReporterImportExport img,
+:root[data-theme="light"] #refreshSegmentsButton svg,
+:root[data-theme="light"] .sbCloseButton img {
+	filter: brightness(0) opacity(0.75);
+}
+
+/*
+ * Main containers
+ */
+#sponsorBlockPopupHTML {
+	color-scheme: var(--sb-color-scheme);
+	max-height: 600px;
+	overflow-y: auto;
+	background-color: var(--sb-main-bg-color);
+	scrollbar-width: thin;
+	scrollbar-color: var(--sb-border) transparent;
+}
+#sponsorBlockPopupHTML::-webkit-scrollbar {
+	width: 6px;
+}
+#sponsorBlockPopupHTML::-webkit-scrollbar-thumb {
+	background-color: var(--sb-border);
+	border-radius: 999px;
+}
+
+#sponsorBlockPopupBody {
+	margin: 0;
+	width: 374px;
+	max-width: 100%; /* Ensures content doesn't exceed restricted popup widths in Firefox */
+	font-size: 13.5px;
+	line-height: 1.45;
+	font-family: var(--sb-main-font-family);
+	background-color: var(--sb-main-bg-color);
+	color: var(--sb-main-fg-color);
+	color-scheme: var(--sb-color-scheme);
+}
+
+#sponsorblockPopup {
+	text-align: center;
+	padding-bottom: 4px;
+}
+
+#sponsorblockPopup a,
+#sponsorblockPopup button {
+	cursor: pointer;
+}
+
+/*
+ * Disable transition on all elements until the extension has loaded
+ */
+.sb-preload * {
+	transition: none !important;
+}
+
+/*
+ * Status banners (Testing Server / No Server)
+ */
+#sbBetaServerWarning {
+	margin: 10px 12px 4px;
+	padding: 8px 12px;
+	border-radius: 10px;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: #ffffff;
+	background-color: var(--sb-accent);
+	cursor: pointer;
+	transition: filter 0.15s ease;
+}
+#sbBetaServerWarning:hover {
+	filter: brightness(1.06);
+}
+
+#sbJevStatus {
+	margin: 10px 12px 4px;
+	padding: 8px 12px;
+	border-radius: 10px;
+	font-size: 12.5px;
+	line-height: 1.6;
+	text-align: left;
+	color: var(--sb-grey-fg-color);
+	background-color: var(--sb-surface);
+	border: 1px solid var(--sb-border);
+}
+#sbJevStatus div {
+	overflow-wrap: anywhere;
+}
+#sbJevStatus .jev-status-actions {
+	margin-top: 6px;
+}
+.jev-recheck-button {
+	padding: 3px 10px;
+	border-radius: 6px;
+	border: 1px solid var(--sb-border);
+	background-color: transparent;
+	color: var(--sb-fg-color);
+	font-size: 12px;
+	line-height: 1.4;
+	cursor: pointer;
+	transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+.jev-recheck-button:hover:not(:disabled) {
+	background-color: var(--sb-hover, rgba(128, 128, 128, 0.12));
+}
+.jev-recheck-button:disabled {
+	opacity: 0.55;
+	cursor: default;
+}
+
+/*
+ * Disable popup max height when displayed in-page (content.ts)
+ */
+#sponsorBlockPopupContainer #sponsorBlockPopupHTML {
+	max-height: none;
+}
+
+/*
+ * Close popup button when displayed in-page (top-right corner)
+ */
+.sbCloseButton {
+	background: transparent;
+	border: 0;
+	padding: 8px;
+	cursor: pointer;
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	opacity: 0.6;
+	z-index: 2;
+	border-radius: 6px;
+	transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+.sbCloseButton:hover {
+	opacity: 1;
+	background: var(--sb-grey-bg-color);
+}
+
+/*
+ * Header logo
+ */
+.sbPopupLogo {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-weight: 700;
+	user-select: none;
+	padding: 11px 14px;
+	margin-bottom: 0;
+	font-size: 15px;
+	letter-spacing: -0.2px;
+	background-color: var(--sb-surface);
+	border-bottom: 1px solid var(--sb-border);
+}
+#sponsorBlockPopupContainer .sbPopupLogo {
+	padding-right: 38px;
+}
+.sbPopupBrand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+.sbPopupBrand p {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.sbPopupLogo img {
+	margin: 0;
+	width: 26px;
+	height: 26px;
+	flex-shrink: 0;
+}
+.sbPopupVersion {
+	font-size: 11px;
+	font-weight: 500;
+	color: var(--sb-grey-fg-color);
+	background: var(--sb-grey-bg-color);
+	border: 1px solid var(--sb-border);
+	border-radius: 999px;
+	padding: 1px 8px;
+	flex-shrink: 0;
+	font-variant-numeric: tabular-nums;
+}
+
+.sbVideoCard {
+	margin: 10px 12px 8px;
+	padding: 11px 13px;
+	border-radius: 12px;
+	background-color: var(--sb-surface);
+	border: 1px solid var(--sb-border);
+	box-shadow: var(--sb-card-shadow);
+	text-align: left;
+}
+.sbVideoCardHeader {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 10px;
+}
+.sbVideoStatusCopy {
+	min-width: 0;
+	flex: 1;
+}
+.sbVideoStatusText {
+	font-size: 13px;
+	font-weight: 500;
+	color: var(--sb-main-fg-color);
+	line-height: 1.45;
+}
+
+#refreshSegmentsButton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	min-width: 28px;
+	padding: 0;
+	margin: 0;
+	flex-shrink: 0;
+	color: var(--sb-grey-fg-color);
+}
+
+#issueReporterImportExport {
+	position: relative;
+	margin-top: 4px;
+}
+
+#refreshSegmentsButton,
+#issueReporterImportExport button {
+	background: transparent;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	color: var(--sb-main-fg-color);
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#refreshSegmentsButton:hover,
+#issueReporterImportExport button:hover {
+	background-color: var(--sb-grey-bg-color);
+	border-color: var(--sb-border);
+}
+
+#issueReporterImportExport button {
+	padding: 5px 8px;
+	margin: 0 6px;
+}
+
+#issueReporterImportExport img {
+	width: 20px;
+	height: 20px;
+	display: block;
+}
+
+#importSegmentsText {
+	margin-top: 8px;
+	width: calc(100% - 24px);
+	padding: 8px 10px;
+	border-radius: 8px;
+	border: 1px solid var(--sb-border);
+	background: var(--sb-grey-bg-color);
+	color: var(--sb-main-fg-color);
+	resize: vertical;
+}
+#importSegmentsText:focus {
+	outline: none;
+	border-color: var(--sb-accent);
+	box-shadow: 0 0 0 2px var(--sb-accent-soft);
+}
+
+#importSegmentsMenu button {
+	margin-top: 6px;
+	padding: 6px 14px;
+	background: var(--sb-accent);
+	color: #ffffff;
+	border: none;
+	border-radius: 8px;
+	font-weight: 500;
+}
+#importSegmentsMenu button:hover {
+	background: var(--sb-accent-hover);
+}
+
+.videoListDisclaimer {
+	margin: 3px 0 0;
+	font-size: 11px;
+	line-height: 1.4;
+	color: var(--sb-grey-fg-color);
+}
+
+#issueReporterTimeButtons:not(:empty) {
+	margin-top: 8px;
+}
+
+/*
+ * <details> wrapper around each segment
+ */
+.votingButtons {
+	border-radius: 8px;
+	margin: 5px 0 0;
+	background-color: var(--sb-grey-bg-color);
+	border: 1px solid var(--sb-border);
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.votingButtons[open] {
+	padding-bottom: 6px;
+}
+.votingButtons:hover {
+	background-color: var(--sb-grey-bg-color);
+}
+
+/*
+ * Individual segments summaries (clickable <summary>)
+ */
+.segmentSummary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	white-space: nowrap;
+	font-weight: 600;
+	font-size: 13px;
+	list-style: none;
+	cursor: pointer;
+	padding: 7px 10px;
+	font-variant-numeric: tabular-nums;
+}
+.segmentSummary > div {
+	text-align: left;
+}
+
+.segmentSummary::-webkit-details-marker {
+	display: none !important;
+}
+
+.segmentActive {
+	color: var(--sb-accent);
+}
+
+.segmentPassed {
+	color: var(--sb-grey-fg-color);
+}
+
+/*
+ * Category dot in segment
+ */
+.sponsorTimesCategoryColorCircle {
+	margin-right: 8px;
+}
+.dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	display: inline-block;
+}
+/*
+ * Category name in segment
+ */
+.summaryLabel {
+	overflow-wrap: break-word;
+	white-space: normal;
+}
+
+.sbVoteButtonsContainer {
+	text-align: right;
+	padding: 0 8px;
+}
+
+/*
+ * "Voted!" text that appears after voting on a segment
+ */
+.sponsorTimesThanksForVotingText {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+/*
+ * Main controls menu
+ */
+.sbControlsMenu {
+	margin: 8px 12px;
+	padding: 4px;
+	gap: 0;
+	border-radius: 12px;
+	background-color: var(--sb-surface);
+	border: 1px solid var(--sb-border);
+	box-shadow: var(--sb-card-shadow);
+	justify-content: space-evenly;
+	overflow: hidden;
+	display: flex;
+}
+.sbControlsMenu-item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+	justify-content: center;
+	background: transparent;
+	user-select: none;
+	cursor: pointer;
+	border: none;
+	border-radius: 8px;
+	flex: 1;
+	padding: 9px 8px;
+	font-size: 12px;
+	font-weight: 500;
+	color: var(--sb-main-fg-color);
+	transition: background-color 0.15s ease;
+}
+.sbControlsMenu-item:not(.hidden) + .sbControlsMenu-item:not(.hidden)::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 18%;
+	bottom: 18%;
+	width: 1px;
+	background-color: var(--sb-border);
+}
+.sbControlsMenu-item:hover {
+	background-color: var(--sb-grey-bg-color);
+}
+.sbControlsMenu-itemIcon {
+	margin-bottom: 6px;
+}
+
+/*
+ * Whitelist add/remove icon
+ */
+.SBWhitelistIcon {
+	transition: transform 0.2s ease-in-out;
+}
+.SBWhitelistIcon > path {
+	fill: var(--sb-main-fg-color);
+}
+.SBWhitelistIcon.rotated {
+	transform: rotate(45deg);
+}
+@keyframes rotate {
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/*
+ * "Skipping is enabled" toggle
+ */
+.toggleSwitchContainer {
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+}
+.toggleSwitchContainer-switch {
+	margin-bottom: 6px;
+}
+
+/*
+ * Notice that appears when whitelisting a channel, that recommends
+ * enabling the "Force Channel Check Before Skipping" option
+ */
+#whitelistForceCheck {
+	margin: 6px 12px;
+	border-radius: 10px;
+	background-color: rgba(245, 166, 35, 0.14);
+	border: 1px solid rgba(245, 166, 35, 0.35);
+	padding: 8px 12px;
+	display: block;
+	font-size: 12.5px;
+	color: #f5a623;
+	text-decoration: none;
+}
+:root[data-theme="light"] #whitelistForceCheck {
+	background-color: #fff7e6;
+	border-color: #ffd591;
+	color: #9a5b00;
+}
+#whitelistForceCheck:hover {
+	background-color: rgba(245, 166, 35, 0.22);
+}
+
+/*
+ * Port Video Section
+ */
+.portVideoBox {
+	margin: 10px 12px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background-color: var(--sb-surface);
+	border: 1px solid var(--sb-border);
+	box-shadow: var(--sb-card-shadow);
+}
+
+.portVideoSection {
+	padding: 8px 0 2px;
+	display: flex;
+	flex-direction: row;
+	justify-content: center;
+	align-items: center;
+	gap: 6px;
+}
+
+.portVideoInput {
+	padding: 6px 10px;
+	border: 1px solid var(--sb-border);
+	border-radius: 8px;
+	flex: 1;
+	min-width: 0;
+	text-overflow: ellipsis;
+	color: var(--sb-main-fg-color);
+	background-color: var(--sb-grey-bg-color);
+	font-size: 13px;
+}
+.portVideoInput:focus {
+	outline: none;
+	border-color: var(--sb-accent);
+	box-shadow: 0 0 0 2px var(--sb-accent-soft);
+}
+
+.portVideoButton {
+	padding: 6px 10px;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+	color: var(--sb-main-fg-color);
+	border: 1px solid var(--sb-border);
+	border-radius: 8px;
+	background-color: var(--sb-grey-bg-color);
+	font-size: 12.5px;
+	font-weight: 500;
+}
+.portVideoButton:hover {
+	background-color: var(--sb-control-hover);
+	border-color: var(--sb-accent);
+}
+
+/*
+ * Submit box
+ */
+#mainControls {
+	margin: 10px 12px;
+	padding: 12px 14px;
+	text-align: left;
+	border-radius: 12px;
+	background-color: var(--sb-surface);
+	border: 1px solid var(--sb-border);
+	box-shadow: var(--sb-card-shadow);
+}
+.sponsorStartHint {
+	display: block;
+	text-align: left;
+	padding-top: 4px;
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+/*
+ * Primary CTA buttons ("Start Segment Now", "Submit Times", etc.)
+ */
+.sbMediumButton {
+	border: none;
+	font-size: 13.5px;
+	font-weight: 600;
+	padding: 7px 16px;
+	border-radius: 8px;
+	display: inline-block;
+	color: #ffffff;
+	transition: background-color 0.15s ease, transform 0.08s ease;
+	font-family: var(--sb-main-font-family);
+	background-color: var(--sb-accent);
+}
+.sbMediumButton:hover,
+.sbMediumButton:focus-visible {
+	background-color: var(--sb-accent-hover);
+	outline: none;
+}
+.sbMediumButton:active {
+	transform: translateY(1px);
+}
+
+/*
+ * "Submit Times" button
+ */
+#submitTimes {
+	margin-top: 8px;
+}
+
+/*
+ * Your Work box
+ */
+.sbYourWorkBox {
+	margin: 8px 12px;
+	border-radius: 12px;
+	background-color: var(--sb-surface);
+	border: 1px solid var(--sb-border);
+	box-shadow: var(--sb-card-shadow);
+	overflow: hidden;
+}
+.sbYourWorkBox > .sbHeader {
+	padding: 9px 14px !important;
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--sb-grey-fg-color);
+	background: var(--sb-grey-bg-color);
+}
+.sbYourWorkCols {
+	display: flex;
+	border-top: 1px solid var(--sb-border);
+	border-bottom: 1px solid var(--sb-border);
+}
+
+.sbStatsSentence {
+	padding: 8px 14px;
+	font-size: 12.5px;
+	text-align: left;
+	line-height: 1.5;
+	font-variant-numeric: tabular-nums;
+}
+.sbStatsSentence + .sbStatsSentence {
+	border-top: 1px solid var(--sb-border);
+}
+
+.sbExtraInfo {
+	display: inline-block;
+	color: var(--sb-grey-fg-color);
+}
+
+/*
+ * Increase font size of username input and display
+ */
+#usernameValue,
+#usernameInput {
+	font-size: 14.5px;
+	font-weight: 600;
+	flex: 1 0;
+}
+#sponsorTimesContributionsDisplay {
+	font-size: 15px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: var(--sb-accent);
+}
+/*
+ * Improve alignment of username and submissions
+ */
+#usernameElement > p,
+#sponsorTimesContributionsContainer {
+	text-align: left;
+}
+#usernameElement > p.grey-text,
+#sponsorTimesContributionsContainer .grey-text {
+	font-size: 11.5px;
+	margin-bottom: 2px !important;
+}
+
+/*
+ * Username
+ */
+#usernameElement {
+	padding: 10px 14px;
+	min-width: 0;
+	flex: 1;
+}
+#setUsernameContainer {
+	display: flex;
+	align-items: center;
+	width: fit-content;
+	max-width: 100%;
+	text-align: left;
+	gap: 2px;
+}
+#setUsernameContainer > button {
+	display: flex;
+	flex: 0 0 auto;
+}
+#setUsernameButton {
+	margin-right: 2px;
+	flex: 0 1;
+}
+#submitUsername {
+	padding: 4px 8px;
+}
+#copyUserID {
+	width: auto;
+	flex: 0 0 auto;
+}
+/*
+ * Truncate username display
+ */
+#usernameValue {
+	flex: 0 1 auto;
+	min-width: 0;
+	text-align: left;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	overflow: hidden;
+	margin: 0 6px 0 0;
+	max-width: 155px;
+}
+#usernameValue:empty::before {
+	content: "—";
+	color: var(--sb-grey-fg-color);
+	font-weight: 400;
+}
+/*
+ * Set username form container with "expanded" state
+ */
+#setUsername {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	text-align: left;
+}
+/*
+ * Set username input
+ */
+#usernameInput {
+	border: 1px solid var(--sb-border);
+	padding: 4px 8px;
+	border-radius: 6px;
+	width: 100%;
+	min-width: 0;
+	text-overflow: ellipsis;
+	color: var(--sb-main-fg-color);
+	background-color: var(--sb-grey-bg-color);
+}
+#usernameInput:focus {
+	outline: none;
+	border-color: var(--sb-accent);
+	box-shadow: 0 0 0 2px var(--sb-accent-soft);
+}
+
+/*
+ * Submissions
+ */
+#sponsorTimesContributionsContainer {
+	flex: 0 0 auto;
+	min-width: max-content;
+	padding: 10px 14px;
+	border-left: 1px solid var(--sb-border);
+}
+
+/*
+ * Footer
+ */
+#sbFooter {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px 14px;
+}
+.sbFooterLinks {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 4px 12px;
+}
+.sbFooterLinks a {
+	color: var(--sb-grey-fg-color);
+	text-decoration: none;
+	font-size: 12px;
+	font-weight: 500;
+	padding: 2px 4px;
+	border-radius: 4px;
+	transition: color 0.15s ease, background-color 0.15s ease;
+}
+.sbFooterLinks a:hover {
+	color: var(--sb-accent);
+	background-color: var(--sb-accent-soft);
+}
+.sbFooterActions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 6px;
+}
+#sbFooter .sbFooterButton,
+#sbFooter button {
+	transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+	color: var(--sb-grey-fg-color);
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+	border-radius: 999px;
+	background-color: var(--sb-surface);
+	border: 1px solid var(--sb-border);
+	padding: 4px 12px;
+	font-size: 12px;
+	font-weight: 500;
+	margin: 0;
+}
+#sbFooter .sbFooterButton:hover,
+#sbFooter button:hover {
+	background-color: var(--sb-grey-bg-color);
+	color: var(--sb-main-fg-color);
+	border-color: var(--sb-accent);
+}
+
+/*
+ * "Show Notice Again" button
+ */
+#showNoticeAgain {
+	background: transparent;
+	border: 1px solid var(--sb-border);
+	border-radius: 8px;
+	color: var(--sb-main-fg-color);
+	margin-bottom: 16px;
+	padding: 6px 12px;
+}
+
+/* Inline contribution entry: never float across the information card columns. */
+.sbContributionHeading {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	white-space: nowrap;
+}
+.sbContributionCalendar {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	width: 22px;
+	height: 22px;
+	border: 0;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--sb-grey-fg-color);
+	cursor: pointer;
+	transition: color 0.15s ease, background-color 0.15s ease;
+}
+.sbContributionCalendar:hover {
+	color: var(--sb-main-fg-color);
+	background: var(--sb-grey-bg-color);
+}
+.sbContributionCalendar:focus-visible,
+.sbContributionDismiss:focus-visible {
+	outline: 2px solid var(--sb-accent);
+	outline-offset: 1px;
+}
+.sbContributionEntry {
+	position: relative;
+	display: inline-flex;
+	width: 22px;
+	height: 22px;
+	flex: 0 0 auto;
+}
+/* A quiet discovery dot; dismissal stays in the popover, outside the icon. */
+.sbContributionCalendar[data-new] {
+	color: var(--sb-accent);
+}
+.sbContributionNew {
+	position: absolute;
+	right: 1px;
+	top: 1px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--sb-accent);
+	box-shadow: 0 0 0 2px var(--sb-surface);
+	pointer-events: none;
+}
+.sbContributionHint {
+	position: absolute;
+	z-index: 5;
+	right: 0;
+	bottom: calc(100% + 6px);
+	width: max-content;
+	padding: 10px 12px;
+	border-radius: 10px;
+	border: 1px solid var(--sb-border);
+	background: var(--sb-surface);
+	color: var(--sb-main-fg-color);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+	font-size: 12px;
+	line-height: 1.5;
+}
+.sbContributionHint strong {
+	font-size: 13px;
+}
+.sbContributionHint > span {
+	display: block;
+	margin-top: 3px;
+	color: var(--sb-grey-fg-color);
+}
+.sbContributionHint .sbContributionDismiss {
+	display: block;
+	margin-top: 8px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--sb-accent);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+}
+.sbContributionHint .sbContributionDismiss:hover {
+	text-decoration: underline;
+}
+
+/* Year in Review banner: 31 December until the Spring Festival holiday ends. */
+.sbWrappedBanner {
+	display: flex;
+	align-items: stretch;
+	margin: 10px 12px 4px;
+	border-radius: 10px;
+	background: linear-gradient(90deg, var(--sb-accent), #00a1d6);
+	color: #ffffff;
+	overflow: hidden;
+}
+.sbWrappedBannerOpen {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 8px 12px;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	text-align: left;
+	font: inherit;
+	cursor: pointer;
+}
+.sbWrappedBannerOpen strong {
+	font-size: 13px;
+}
+.sbWrappedBannerOpen span {
+	font-size: 12px;
+	opacity: 0.9;
+}
+.sbWrappedBannerClose {
+	padding: 0 12px;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font-size: 16px;
+	cursor: pointer;
+	opacity: 0.8;
+}
+.sbWrappedBannerOpen:hover,
+.sbWrappedBannerClose:hover {
+	background: rgba(255, 255, 255, 0.12);
+}
+.sbWrappedBannerOpen:focus-visible,
+.sbWrappedBannerClose:focus-visible {
+	outline: 2px solid #ffffff;
+	outline-offset: -2px;
+}

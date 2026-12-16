@@ -1,0 +1,33 @@
+name: 新功能建议
+description: 提交您对 BiliJev 的新功能或改进的建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        如果是插件行为不符合预期（例如某个设置无法保存），请改用「问题反馈」模板。
+  - type: textarea
+    id: description
+    attributes:
+      label: 功能描述
+      description: 简要描述您希望添加的新功能或改进
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 请描述此功能的使用场景或带来的价值
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 您的建议
+      description: 如果可以，请提供您对功能实现的详细建议或方案
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他信息
+      description: 补充任何相关的上下文信息或参考资料

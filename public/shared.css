@@ -1,0 +1,368 @@
+.sponsorSkipNoticeParent {
+	position: absolute;
+
+	bottom: 100px;
+	right: var(--skip-notice-right);
+}
+
+.sponsorSkipNoticeParent,
+.sponsorSkipNotice {
+	border-spacing: var(--skip-notice-border-horizontal) var(--skip-notice-border-vertical) !important;
+	padding-left: var(--skip-notice-padding);
+	padding-right: var(--skip-notice-padding);
+
+	border-collapse: separate !important;
+}
+
+.sponsorSkipNoticeParent {
+	min-width: 410px;
+	max-width: 50%;
+}
+
+.sponsorSkipNotice {
+	width: 100%;
+}
+
+.sponsorSkipNoticeTableContainer {
+	background-color: rgba(20, 21, 26, 0.88);
+	backdrop-filter: blur(12px) saturate(140%);
+	-webkit-backdrop-filter: blur(12px) saturate(140%);
+	border-radius: 10px;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.36);
+	min-width: 100%;
+}
+
+.sponsorSkipNotice {
+	transition: all 0.1s ease-out;
+}
+
+.sponsorSkipNoticeLimitWidth {
+	max-width: calc(100% - 50px);
+}
+
+.sponsorSkipNotice .sbhidden {
+	display: none;
+}
+
+/* For Cloudtube */
+.sponsorSkipNotice td,
+.sponsorSkipNotice table,
+.sponsorSkipNotice th {
+	border: none;
+}
+
+.sponsorSkipNoticeFadeIn {
+	animation: fadeIn 0.5s ease-out;
+}
+
+.sponsorSkipNoticeFaded {
+	opacity: 0.5;
+}
+
+.sponsorSkipNoticeFadeOut {
+	transition: opacity 3s cubic-bezier(0.55, 0.055, 0.675, 0.19);
+	opacity: 0 !important;
+	animation: none !important;
+}
+
+.sponsorSkipNotice .sponsorSkipNoticeTimeLeft {
+	color: #f3f4f6;
+	background: rgba(255, 255, 255, 0.08);
+	border-radius: 999px;
+	padding: 2px 7px;
+	font-size: 11.5px;
+	font-weight: 500;
+
+	display: flex;
+	align-items: center;
+
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.sponsorSkipNoticeTimeLeft img {
+	vertical-align: middle;
+	height: 13px;
+
+	padding-top: 7.8%;
+	padding-bottom: 7.8%;
+}
+
+/* if two are very close to eachother */
+.secondSkipNotice {
+	bottom: 290px;
+}
+
+.noticeLeftIcon {
+	display: flex;
+	align-items: center;
+}
+
+.sponsorSkipNotice .sponsorSkipNoticeUnskipSection {
+	float: left;
+	padding-left: 4px;
+	border-left: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.sponsorSkipNoticeButton {
+	background: none;
+	color: #f3f4f6;
+	border: none;
+	border-radius: 6px;
+	display: inline-block;
+	font-size: 13px !important;
+	font-weight: 500;
+
+	cursor: pointer;
+
+	margin-right: 10px;
+
+	padding: 2px 8px;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sponsorSkipNoticeButton:hover {
+	background-color: rgba(251, 114, 153, 0.22);
+	color: #ffb3c9;
+	border-radius: 6px;
+
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sponsorSkipNoticeCloseButton:hover {
+	background-color: rgba(255, 255, 255, 0.15);
+	color: #ffffff;
+}
+
+.sponsorSkipNoticeFirstRow .sponsorSkipNoticeButton.sponsorSkipSmallButton {
+	height: 1.3em;
+	padding: 0;
+}
+
+.sponsorTimesVoteButtonsContainer {
+	float: left;
+	vertical-align: middle;
+	padding: 2px 5px;
+
+	margin-right: 4px;
+}
+
+.sponsorTimesVoteButtonsContainer div {
+	display: inline-block;
+}
+
+.sponsorSkipNoticeRightSection {
+	right: 0;
+	position: absolute;
+
+	float: right;
+
+	margin-right: 10px;
+	display: flex;
+	align-items: center;
+}
+
+.sponsorSkipNoticeRightButton {
+	margin-right: 0;
+}
+
+.sponsorSkipNoticeCloseButton {
+	height: 10px;
+	width: 10px;
+	box-sizing: unset;
+
+	padding: 2px 5px;
+
+	margin-left: 2px;
+	float: right;
+}
+
+.sponsorSkipNoticeCloseButton.biggerCloseButton {
+	padding: 20px;
+}
+
+.sponsorSkipMessage {
+	font-size: 13.5px;
+	font-weight: 600;
+	color: #f5f6f8;
+
+	margin-top: auto;
+	display: inline-block;
+	margin-right: 10px;
+	margin-bottom: auto;
+}
+
+.sponsorSkipInfo {
+	font-size: 10px;
+	color: #000000;
+	text-align: center;
+	margin-top: 0px;
+}
+
+#sponsorTimesThanksForVotingText {
+	font-size: 20px;
+	font-weight: bold;
+	color: #000000;
+	text-align: center;
+	margin-top: 0px;
+	margin-bottom: 0px;
+}
+
+#sponsorTimesThanksForVotingInfoText {
+	font-size: 12px;
+	font-weight: bold;
+	color: #000000;
+	text-align: center;
+	margin-top: 0px;
+}
+
+.sponsorTimesVoteButtonMessage {
+	float: left;
+}
+
+.sponsorTimesInfoMessage {
+	font-size: 13.3333px;
+	color: rgb(235, 235, 235);
+}
+
+.sb-guidelines-notice .sponsorTimesInfoMessage td {
+	padding-left: 5px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+	font-size: 15px;
+
+	display: flex;
+	align-items: center;
+}
+
+/*
+ * Buttons that appear under a segment on click
+ */
+.voteButton {
+	height: 20px;
+	padding: 0 5px;
+	cursor: pointer;
+}
+
+.voteButton:hover {
+	opacity: 0.8;
+}
+
+/*
+ * Lightweight icon wrapper (replaces @ant-design/icons runtime styles).
+ */
+.sb-icon {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  font-style: normal;
+  line-height: 0;
+  text-align: center;
+  text-transform: none;
+  vertical-align: -0.125em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.sb-icon > * {
+  line-height: 1;
+}
+
+.sb-icon svg {
+  display: inline-block;
+}
+
+.sb-icon.sb-icon-spin {
+  -webkit-animation: sbLoadingCircle 1s infinite linear;
+  animation: sbLoadingCircle 1s infinite linear;
+}
+
+.sb-icon-refresh.sb-icon-spin {
+  -webkit-animation-duration: 0.35s;
+  animation-duration: 0.35s;
+}
+
+@keyframes sbLoadingCircle {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Keep skip actions usable when the player becomes a floating mini player. */
+.sponsorSkipNoticeParent.sponsorSkipNoticeCompact:not(.sponsorSkipStackCard) {
+    box-sizing: border-box;
+    width: calc(100% - 12px);
+    min-width: 0;
+    max-width: 360px;
+    max-height: calc(100% - 44px);
+    overflow: auto;
+    padding: 0;
+    margin: 0;
+    --skip-notice-border-horizontal: 3px;
+    --skip-notice-border-vertical: 3px;
+    --skip-notice-padding: 2px;
+}
+
+.sponsorSkipNoticeCompact .sponsorSkipNotice {
+    box-sizing: border-box;
+    table-layout: fixed;
+    margin: 0;
+    max-width: 100%;
+}
+
+.sponsorSkipNoticeCompact .sponsorSkipNoticeFirstRow {
+    display: flex;
+    align-items: center;
+}
+
+.sponsorSkipNoticeCompact .noticeLeftIcon {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+}
+
+.sponsorSkipNoticeCompact .sponsorSkipLogo {
+    width: 14px;
+    height: 14px;
+    margin: 0 2px 0 0;
+}
+
+.sponsorSkipNoticeCompact .sponsorSkipNoticeTimeLeft {
+    font-size: 10px;
+    margin: 0;
+    padding: 1px 2px;
+}
+
+.sponsorSkipNoticeCompact .sponsorSkipMessage {
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+    margin: 0 4px 0 0;
+}
+
+.sponsorSkipNoticeCompact .sponsorSkipNoticeUnskipSection {
+    margin: 0;
+}
+
+.sponsorSkipNoticeCompact .sponsorSkipNoticeButton {
+    font-size: 11px !important;
+    padding: 2px 4px;
+    margin: 0;
+}
+
+.sponsorSkipNoticeCompact .sponsorSkipNoticeRightSection {
+    position: static;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.sponsorSkipNoticeCompact .sponsorSkipNoticeCloseButton {
+    box-sizing: content-box;
+    width: 12px;
+    height: 12px;
+}

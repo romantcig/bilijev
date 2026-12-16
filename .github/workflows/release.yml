@@ -1,0 +1,99 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to build and upload (e.g. v0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ inputs.tag || github.ref_name }}
+
+jobs:
+  release:
+    name: Build & Publish Extension ZIPs
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare build config
+        run: cp config.json.example config.json
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build Chrome ZIP
+        run: |
+          mkdir -p release-assets
+
+          npm run clean
+          npm run build:chrome
+          test -s dist/manifest.json
+          npx --no-install web-ext build \
+            --source-dir dist \
+            --artifacts-dir release-assets \
+            --filename bilijev-chrome.zip \
+            --overwrite-dest
+
+      - name: Build & Package Edge ZIP
+        run: |
+          npm run clean
+          npm run build:edge
+          test -s dist/manifest.json
+          npx --no-install web-ext build \
+            --source-dir dist \
+            --artifacts-dir release-assets \
+            --filename bilijev-edge.zip \
+            --overwrite-dest
+
+      - name: Build & Package Firefox ZIP
+        run: |
+          npm run clean
+          npm run build:firefox
+          test -s dist/manifest.json
+          npx --no-install web-ext build \
+            --source-dir dist \
+            --artifacts-dir release-assets \
+            --filename bilijev-firefox.zip \
+            --overwrite-dest
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if ! gh release view "$RELEASE_TAG" > /dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" release-assets/*.zip \
+              --verify-tag \
+              --title "$RELEASE_TAG" \
+              --generate-notes
+          else
+            gh release upload "$RELEASE_TAG" release-assets/*.zip --clobber
+          fi

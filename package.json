@@ -1,0 +1,83 @@
+{
+  "name": "bili-jev",
+  "version": "0.1.0",
+  "description": "纯本地运行的 B 站商业赞助 AI 识别与跳过扩展",
+  "main": "background.js",
+  "dependencies": {
+    "antd": "^5.29.3",
+    "content-scripts-register-polyfill": "^4.0.2",
+    "protobufjs": "^8.8.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "overrides": {
+    "content-scripts-register-polyfill": {
+      "webext-content-scripts": "v2.5.5"
+    }
+  },
+  "devDependencies": {
+    "@types/chrome": " 0.1.37",
+    "@types/firefox-webext-browser": "^120.0.5",
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
+    "@types/wicg-mediasession": "^1.1.4",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "concurrently": "^7.6.0",
+    "copy-webpack-plugin": "^14.0.0",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.35.0",
+    "fork-ts-checker-webpack-plugin": "^7.3.0",
+    "rimraf": "^4.3.1",
+    "schema-utils": "^4.0.0",
+    "terser-webpack-plugin": "^5.3.17",
+    "ts-loader": "^9.5.2",
+    "ts-node": "^10.9.2",
+    "typescript": "5.9.2",
+    "web-ext": "^9.3.0",
+    "webpack": "^5.105.4",
+    "webpack-cli": "^5.1.4",
+    "webpack-merge": "^5.8.0"
+  },
+  "scripts": {
+    "web-run": "npm run web-run:chrome",
+    "web-sign": "web-ext sign --channel unlisted -s dist",
+    "web-run:firefox": "cd dist && web-ext run --start-url https://www.bilibili.com",
+    "web-run:firefox-android": "cd dist && web-ext run -t firefox-android --firefox-apk org.mozilla.fenix",
+    "web-run:chrome": "cd dist && web-ext run --start-url https://www.bilibili.com -t chromium",
+    "web-run:chrome-debug": "cd dist && web-ext run --start-url https://www.bilibili.com -t chromium --args=\"--remote-debugging-port=9230\"",
+    "build": "npm run build:chrome",
+    "build:chrome": "webpack --env browser=chrome --config webpack/webpack.prod.js",
+    "build:chrome:store": "webpack --env browser=chrome --env store=true --config webpack/webpack.prod.js",
+    "build:firefox": "webpack --env browser=firefox --config webpack/webpack.prod.js",
+    "build:firefox:store": "webpack --env browser=firefox --env store=true --config webpack/webpack.prod.js",
+    "build:safari": "webpack --env browser=safari --config webpack/webpack.prod.js",
+    "build:safari:macos": "bash ./scripts/build-safari-macos.sh",
+    "build:safari:app": "bash ./scripts/package-safari-macos.sh",
+    "build:edge": "webpack --env browser=edge --config webpack/webpack.prod.js",
+    "build:edge:store": "webpack --env browser=edge --env store=true --config webpack/webpack.prod.js",
+    "build:dev": "npm run build:dev:chrome",
+    "build:dev:chrome": "webpack --env browser=chrome --config webpack/webpack.dev.js",
+    "build:dev:firefox": "webpack --env browser=firefox --config webpack/webpack.dev.js",
+    "build:watch": "npm run build:watch:chrome",
+    "build:watch:chrome": "webpack --env browser=chrome --config webpack/webpack.dev.js --watch",
+    "build:watch:firefox": "webpack --env browser=firefox --config webpack/webpack.dev.js --watch",
+    "dev": "npm run build:dev && concurrently \"npm run web-run\" \"npm run build:watch\"",
+    "dev:firefox": "npm run build:dev:firefox && concurrently \"npm run web-run:firefox\" \"npm run build:watch:firefox\"",
+    "dev:firefox-android": "npm run build:dev:firefox && concurrently \"npm run web-run:firefox-android\" \"npm run build:watch:firefox\"",
+    "clean": "rimraf dist",
+    "pack:crx": "node scripts/pack-crx3.mjs",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/romantcig/bilijev.git"
+  },
+  "author": "romantcig",
+  "license": "GPL-3.0",
+  "private": true
+}

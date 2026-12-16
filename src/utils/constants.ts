@@ -1,0 +1,244 @@
+import { getCategoryGroupInfo } from "../config/categoryGroups";
+import { Category } from "../types";
+
+export interface TextBox {
+    icon: string;
+    text: string;
+    link?: string;
+}
+
+export const BILI_DOMAINS = ["m.bilibili.com", "www.bilibili.com", "t.bilibili.com", "live.bilibili.com"];
+
+export function getGuidelineInfo(category: Category): TextBox[] {
+    // 组内整片标签共用组级说明：只讲整片，不出现“转场/跳过片段”这类分段建议
+    const groupInfo = getCategoryGroupInfo(category);
+    if (groupInfo) {
+        const guideline1 =
+            chrome.i18n.getMessage(`category_${category}_guideline1`) ||
+            chrome.i18n.getMessage(`category_${groupInfo.group}_guideline1`);
+        const guideline2 =
+            chrome.i18n.getMessage(`category_${category}_guideline2`) ||
+            chrome.i18n.getMessage(`category_${groupInfo.group}_guideline2`);
+
+        const boxes: TextBox[] = [{ icon: "icons/lightbulb.svg", text: guideline1 }];
+        if (guideline2) boxes.push({ icon: "icons/right-arrow.svg", text: guideline2 });
+        return boxes;
+    }
+
+    switch (category) {
+        case "sponsor":
+            return [
+                {
+                    icon: "icons/money.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline1`),
+                },
+                {
+                    icon: "icons/close-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline2`),
+                },
+                {
+                    icon: "icons/segway.png",
+                    text: chrome.i18n.getMessage(`generic_guideline1`),
+                },
+                {
+                    icon: "icons/right-arrow.svg",
+                    text: chrome.i18n.getMessage(`generic_guideline2`),
+                },
+            ];
+        case "selfpromo":
+            return [
+                {
+                    icon: "icons/money.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline1`),
+                },
+                {
+                    icon: "icons/campaign.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline2`),
+                },
+                {
+                    icon: "icons/close-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline3`),
+                },
+                {
+                    icon: "icons/segway.png",
+                    text: chrome.i18n.getMessage(`generic_guideline1`),
+                },
+                {
+                    icon: "icons/right-arrow.svg",
+                    text: chrome.i18n.getMessage(`generic_guideline2`),
+                },
+            ];
+        case "exclusive_access":
+            return [
+                {
+                    icon: "icons/money.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline1`),
+                },
+            ];
+        case "interaction":
+            return [
+                {
+                    icon: "icons/lightbulb.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline1`),
+                },
+                {
+                    icon: "icons/lightbulb.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline2`),
+                },
+                {
+                    icon: "icons/close-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline3`),
+                },
+                {
+                    icon: "icons/segway.png",
+                    text: chrome.i18n.getMessage(`generic_guideline1`),
+                },
+                {
+                    icon: "icons/right-arrow.svg",
+                    text: chrome.i18n.getMessage(`generic_guideline2`),
+                },
+            ];
+        case "intro":
+            return [
+                {
+                    icon: "icons/check-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline1`),
+                },
+                {
+                    icon: "icons/close-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline2`),
+                },
+                {
+                    icon: "icons/segway.png",
+                    text: chrome.i18n.getMessage(`generic_guideline1`),
+                },
+                {
+                    icon: "icons/right-arrow.svg",
+                    text: chrome.i18n.getMessage(`generic_guideline2`),
+                },
+            ];
+        case "outro":
+            return [
+                {
+                    icon: "icons/close-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline1`),
+                },
+                {
+                    icon: "icons/segway.png",
+                    text: chrome.i18n.getMessage(`generic_guideline1`),
+                },
+                {
+                    icon: "icons/right-arrow.svg",
+                    text: chrome.i18n.getMessage(`generic_guideline2`),
+                },
+            ];
+        case "preview":
+            return [
+                {
+                    icon: "icons/check-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline1`),
+                },
+                {
+                    icon: "icons/check-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline2`),
+                },
+                {
+                    icon: "icons/close-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline3`),
+                },
+                {
+                    icon: "icons/segway.png",
+                    text: chrome.i18n.getMessage(`generic_guideline1`),
+                },
+                {
+                    icon: "icons/right-arrow.svg",
+                    text: chrome.i18n.getMessage(`generic_guideline2`),
+                },
+            ];
+        case "filler":
+            return [
+                {
+                    icon: "icons/stopwatch.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline1`),
+                },
+                {
+                    icon: "icons/stopwatch.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline2`),
+                },
+                {
+                    icon: "icons/close-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline3`),
+                },
+                {
+                    icon: "icons/segway.png",
+                    text: chrome.i18n.getMessage(`generic_guideline1`),
+                },
+                {
+                    icon: "icons/right-arrow.svg",
+                    text: chrome.i18n.getMessage(`generic_guideline2`),
+                },
+            ];
+        case "music_offtopic":
+            return [
+                {
+                    icon: "icons/music-note.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline1`),
+                },
+                {
+                    icon: "icons/music-note.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline2`),
+                },
+                {
+                    icon: "icons/right-arrow.svg",
+                    text: chrome.i18n.getMessage(`generic_guideline2`),
+                },
+            ];
+        case "poi_highlight":
+            return [
+                {
+                    icon: "icons/star.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline1`),
+                },
+                {
+                    icon: "icons/bolt.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline2`),
+                },
+                {
+                    icon: "icons/bolt.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline3`),
+                },
+            ];
+        case "padding":
+            return [
+                {
+                    icon: "icons/close-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline1`),
+                },
+                {
+                    icon: "icons/close-smaller.svg",
+                    text: chrome.i18n.getMessage(`category_${category}_guideline2`),
+                },
+                {
+                    icon: "icons/segway.png",
+                    text: chrome.i18n.getMessage(`generic_guideline1`),
+                },
+                {
+                    icon: "icons/right-arrow.svg",
+                    text: chrome.i18n.getMessage(`generic_guideline2`),
+                },
+            ];
+        default:
+            return [
+                {
+                    icon: "icons/segway.png",
+                    text: chrome.i18n.getMessage(`generic_guideline1`),
+                },
+                {
+                    icon: "icons/right-arrow.svg",
+                    text: chrome.i18n.getMessage(`generic_guideline2`),
+                },
+            ];
+    }
+}
+
+export const defaultPreviewTime = 2;

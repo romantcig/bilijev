@@ -1,0 +1,721 @@
+{
+    "0": {
+        "message": "Connection timed out. Please check your internet connection. If your network is working normally, the server may be down."
+    },
+    "skipResumeAction": {
+        "message": "When entering a segment while paused, upon resuming"
+    },
+    "speedUpResumeAction": {
+        "message": "When paused during fast-forward, upon resuming"
+    },
+    "expandSkipNotices": {
+        "message": "Expand stacked notices"
+    },
+    "fullName": {
+        "message": "BiliJev",
+        "description": "Name of the extension."
+    },
+    "shortName": {
+        "message": "BiliJev"
+    },
+    "Description": {
+        "message": "Local AI sponsor detection and skipping extension for Bilibili powered by Jev. Requires your own API key and a non-Mainland China IP (returns HTTP 451 otherwise).",
+        "description": "Description of the extension."
+    },
+    "close": {
+        "message": "Close"
+    },
+    "upvoteButtonInfo": {
+        "message": "Upvote this segment"
+    },
+    "reportButtonInfo": {
+        "message": "Report this segment as incorrect."
+    },
+    "Hide": {
+        "message": "Never show again"
+    },
+    "unskip": {
+        "message": "Unskip"
+    },
+    "reskip": {
+        "message": "Reskip"
+    },
+    "unmute": {
+        "message": "Unmute"
+    },
+    "paused": {
+        "message": "Paused"
+    },
+    "manualPaused": {
+        "message": "Timer Stopped"
+    },
+    "sponsorStart": {
+        "message": "Segment Starts Now"
+    },
+    "refreshSegments": {
+        "message": "Refresh Segments"
+    },
+    "success": {
+        "message": "Success!"
+    },
+    "voted": {
+        "message": "Voted!"
+    },
+    "connectionError": {
+        "message": "Connection error. Error code: "
+    },
+    "openPopup": {
+        "message": "Open BiliJev Popup"
+    },
+    "closePopup": {
+        "message": "Close Popup"
+    },
+    "whitelistChannel": {
+        "message": "Whitelist Uploader"
+    },
+    "removeFromWhitelist": {
+        "message": "Remove Uploader from Whitelist"
+    },
+    "pageNavigation": {
+        "message": "Page Navigation"
+    },
+    "Options": {
+        "message": "Options"
+    },
+    "showNotice": {
+        "message": "Show Skip Notice Again"
+    },
+    "showSkipNotice": {
+        "message": "Show Notice When Segment Skipped"
+    },
+    "setSkipShortcut": {
+        "message": "Skip Segment",
+        "description": "Keybind label"
+    },
+    "setNextSegmentKeybind": {
+        "message": "Jump to Next Marked Segment"
+    },
+    "setPreviousSegmentKeybind": {
+        "message": "Jump to Previous Marked Segment"
+    },
+    "timelineHoverJumpEnd": {
+        "message": "Shift+Click to skip to end"
+    },
+    "timelineHoverJumpPoi": {
+        "message": "Shift+Click to jump here"
+    },
+    "setCloseSkipNoticeKeybind": {
+        "message": "Close Skip Notice",
+        "description": "Keybind label"
+    },
+    "keybindDescription": {
+        "message": "Press the key you want to bind. Check the box on the left if you want to use a modifier key combination."
+    },
+    "disableSkipping": {
+        "message": "Skipping Enabled"
+    },
+    "enableSkipping": {
+        "message": "Skipping Disabled"
+    },
+    "errorCode": {
+        "message": "Error code: "
+    },
+    "skip": {
+        "message": "Skip"
+    },
+    "pauseSpeedUp": {
+        "message": "Pause Fast-Forward"
+    },
+    "resumeSpeedUp": {
+        "message": "Resume Fast-Forward"
+    },
+    "mute": {
+        "message": "Mute"
+    },
+    "full": {
+        "message": "Full Video",
+        "description": "Used for the name of the option to label an entire video as sponsor or self promotion."
+    },
+    "skip_category": {
+        "message": "Skip {0}?"
+    },
+    "mute_category": {
+        "message": "Mute {0}?"
+    },
+    "skip_to_category": {
+        "message": "Jump to {0}?",
+        "description": "Used for skipping to things (Skip to Highlight)"
+    },
+    "autoSkipped": {
+        "message": "{0} Ready to Skip",
+        "description": "Example: Ready Sponsor Skipped"
+    },
+    "autoMuted": {
+        "message": "{0} Ready to Mute",
+        "description": "Example: Ready Sponsor Muted"
+    },
+    "skipped": {
+        "message": "{0} Skipped",
+        "description": "Example: Sponsor Skipped"
+    },
+    "muted": {
+        "message": "{0} Muted",
+        "description": "Example: Sponsor Muted"
+    },
+    "skipped_to_category": {
+        "message": "Jumped to {0}",
+        "description": "Used for skipping to things (Skipped to Highlight)"
+    },
+    "audioNotification": {
+        "message": "Play Audio Notification on Skip"
+    },
+    "audioNotificationDescription": {
+        "message": "Plays an audio notification when a segment is skipped. If disabled (or auto-skip is disabled), no sound will play."
+    },
+    "customSkipSound": {
+        "message": "Custom Skip Sound"
+    },
+    "customSkipSoundDescription": {
+        "message": "Play your own audio file instead of the default chime when a segment is auto-skipped. Choose an audio file up to 2MB and 10 seconds."
+    },
+    "customSkipSoundChoose": {
+        "message": "Choose Audio File"
+    },
+    "customSkipSoundPlay": {
+        "message": "Preview"
+    },
+    "customSkipSoundStop": {
+        "message": "Stop"
+    },
+    "customSkipSoundReset": {
+        "message": "Reset to Default"
+    },
+    "customSkipSoundEnabled": {
+        "message": "Custom sound: $SOUND_NAME$",
+        "placeholders": {
+            "sound_name": {
+                "content": "$1"
+            }
+        }
+    },
+    "customSkipSoundDefault": {
+        "message": "Using default sound"
+    },
+    "customSkipSoundTooLarge": {
+        "message": "Selected file is too large. Please choose an audio file under 2MB."
+    },
+    "customSkipSoundTooLong": {
+        "message": "Selected sound exceeds $MAX_SECONDS$ seconds. Please choose a shorter file.",
+        "placeholders": {
+            "max_seconds": {
+                "content": "$1"
+            }
+        }
+    },
+    "customSkipSoundInvalid": {
+        "message": "Unable to decode the selected file as audio. Please choose another file."
+    },
+    "skipSoundVolume": {
+        "message": "Skip Sound Volume"
+    },
+    "skipSoundVolumeDescription": {
+        "message": "Playback volume for the skip sound (0-100%). The same volume applies to both previews and actual skips."
+    },
+    "skipSoundFade": {
+        "message": "Skip Sound Fade-Out"
+    },
+    "skipSoundFadeDescription": {
+        "message": "Gradually fade the sound to silence after the specified progress (e.g. 75% fades out over the last 25%). 100% disables fading. The same fade applies to both previews and actual skips."
+    },
+    "showTimeWithSkips": {
+        "message": "Show Video Duration Without Skippable Segments"
+    },
+    "showTimeWithSkipsDescription": {
+        "message": "Displayed in parentheses next to the duration below the progress bar. Shows the video length minus all skippable segments, including those set to \"Show in Seek Bar\"."
+    },
+    "minsLower": {
+        "message": "minutes"
+    },
+    "projectRepo": {
+        "message": "Project Repository"
+    },
+    "statusReminder": {
+        "message": "Please try again later, or check the server connection status in the extension settings."
+    },
+    "createdBy": {
+        "message": "Created by"
+    },
+    "minDuration": {
+        "message": "Minimum Segment Duration (seconds):"
+    },
+    "minDurationDescription": {
+        "message": "Segments shorter than this value will not be skipped or shown on the player."
+    },
+    "enableSkipOnSeekToSegment": {
+        "message": "Still Skip When Seeking Into the Middle of a Segment"
+    },
+    "whatSkipOnSeekToSegment": {
+        "message": "When enabled, if you use arrow keys to seek past the start of a sponsor segment and land in the middle of it, the extension will still auto-skip the segment."
+    },
+    "optionSectionSkipNotice": {
+        "message": "Skip Notice"
+    },
+    "optionSectionPlayerAndButtons": {
+        "message": "Player and Buttons"
+    },
+    "optionSectionExtensionRelated": {
+        "message": "Extension Settings"
+    },
+    "advanceSkipNotice": {
+        "message": "Show \"Skip Notice\" in advance (only for segments with \"Auto-Skip\" enabled)"
+    },
+    "skipNoticeDurationBefore": {
+        "message": "\"Skip Notice\" advance display time (seconds):"
+    },
+    "skipNoticeDurationBeforeDescription": {
+        "message": "How early to display the notice reminding you to skip an upcoming segment."
+    },
+    "skipNoticeDuration": {
+        "message": "\"Skip Notice\" display duration after skip or reminder (seconds):"
+    },
+    "skipNoticeDurationDescription": {
+        "message": "How long the notice stays visible after you skip a segment or are reminded to skip, giving you time to vote or skip/unskip.\nNotices for manually skipped segments may stay visible longer."
+    },
+    "languageSetting": {
+        "message": "Language"
+    },
+    "languageAuto": {
+        "message": "Follow browser"
+    },
+    "languageSettingDescription": {
+        "message": "Manually override the extension display language. The Options page reloads automatically; refresh open Bilibili tabs to apply."
+    },
+    "save": {
+        "message": "Save"
+    },
+    "exportOptions": {
+        "message": "Import/Export all options"
+    },
+    "exportOtherData": {
+        "message": "Import/Export all other data"
+    },
+    "exportOptionsCopy": {
+        "message": "Edit/Copy"
+    },
+    "exportOptionsDownload": {
+        "message": "Save to File"
+    },
+    "exportOptionsUpload": {
+        "message": "Load from File"
+    },
+    "whatExportOptions": {
+        "message": "This is all your settings in JSON format. It includes your private user ID, so keep it safe."
+    },
+    "whatExportOptionsJev": {
+        "message": "The settings backup includes Jev's toggle switches but not the Jev API key. Keep your API key separately; you will need to re-enter it after importing."
+    },
+    "setOptions": {
+        "message": "Set Options"
+    },
+    "exportOptionsWarning": {
+        "message": "Warning: Changing options is permanent and may break your installation. Are you sure you want to do this? Make sure to back up your old file just in case."
+    },
+    "incorrectlyFormattedOptions": {
+        "message": "This JSON is not formatted properly. Your options have not been changed."
+    },
+    "submit": {
+        "message": "Submit"
+    },
+    "cancel": {
+        "message": "Cancel"
+    },
+    "preview": {
+        "message": "Preview"
+    },
+    "unsubmitted": {
+        "message": "Unsubmitted"
+    },
+    "edit": {
+        "message": "Edit"
+    },
+    "copyDebugInformation": {
+        "message": "Copy Debug Information to Clipboard"
+    },
+    "copyDebugInformationFailed": {
+        "message": "Failed to copy to clipboard"
+    },
+    "copyDebugInformationOptions": {
+        "message": "Copies information to the clipboard to provide to a developer when filing a bug. Sensitive information such as your user ID and whitelisted channels has been removed. However, it still contains information such as your useragent, browser, operating system, and extension version number."
+    },
+    "copyDebugInformationComplete": {
+        "message": "Debug information has been copied to the clipboard. Feel free to remove any information you prefer not to share. Save this as a .txt file or paste it into your bug report."
+    },
+    "keyAlreadyUsed": {
+        "message": "This keybind is already bound to another action. Please choose a different keybind."
+    },
+    "generic_guideline1": {
+        "message": "Include transition animations"
+    },
+    "generic_guideline2": {
+        "message": "The video should flow smoothly after skipping, as if the skipped segment wasn't there"
+    },
+    "category_sponsor_guideline1": {
+        "message": "Paid promotion"
+    },
+    "category_sponsor_guideline2": {
+        "message": "Donations or creator merch do not belong here"
+    },
+    "category_selfpromo_guideline1": {
+        "message": "Donations, memberships, and creator merch"
+    },
+    "category_selfpromo_guideline2": {
+        "message": "Unpaid promotion unrelated to the video"
+    },
+    "category_selfpromo_guideline3": {
+        "message": "Not products or merch designed by another company"
+    },
+    "category_exclusive_access_pill": {
+        "message": "This video showcases a product or service the creator received free or subsidized access to, including soft ads, product promotion, or brand promotion",
+        "description": "此类别的简短描述"
+    },
+    "category_exclusive_access_guideline1": {
+        "message": "The entire video showcases content received with free or subsidized access"
+    },
+    "category_interaction_guideline1": {
+        "message": "Short reminder to like, coin, or follow"
+    },
+    "category_interaction_guideline2": {
+        "message": "Includes indirect reminders to comment or send danmaku"
+    },
+    "category_interaction_guideline3": {
+        "message": "Should not contain meaningful content"
+    },
+    "category_intro_guideline1": {
+        "message": "Does not contain any meaningful content"
+    },
+    "category_intro_guideline2": {
+        "message": "Does not include transitions with content"
+    },
+    "category_outro_guideline1": {
+        "message": "Should not contain meaningful content, even if credits or endcards have already appeared."
+    },
+    "category_preview_guideline1": {
+        "message": "Clips that appear later in the video"
+    },
+    "category_preview_guideline2": {
+        "message": "Recap of previous videos"
+    },
+    "category_preview_guideline3": {
+        "message": "Contains no new information"
+    },
+    "category_filler_guideline1": {
+        "message": "Time-wasting tangents or pointless jokes"
+    },
+    "category_filler_guideline2": {
+        "message": "Distractions, bloopers, replays"
+    },
+    "category_filler_guideline3": {
+        "message": "Segments not needed to understand the topic"
+    },
+    "category_music_offtopic_guideline1": {
+        "message": "Sections not in the official release"
+    },
+    "category_music_offtopic_guideline2": {
+        "message": "Non-music parts of live performances"
+    },
+    "category_poi_highlight_guideline1": {
+        "message": "The part most people want to see"
+    },
+    "category_poi_highlight_guideline2": {
+        "message": "Helps skip past earlier content"
+    },
+    "category_poi_highlight_guideline3": {
+        "message": "Can jump to the title or thumbnail moment"
+    },
+    "category_padding_guideline1": {
+        "message": "Black screens or meaningless footage at the start or end of a video"
+    },
+    "category_padding_guideline2": {
+        "message": "Unrelated filler footage in re-uploaded videos"
+    },
+    "autoSkip": {
+        "message": "Auto Skip"
+    },
+    "autoSkipOnMusicVideos": {
+        "message": "Auto-skip non-music segments on all music videos"
+    },
+    "danmakuOffsetMatchingRegexPattern": {
+        "message": "Time offset matching regex: "
+    },
+    "muteSegments": {
+        "message": "Allow muting segments instead of skipping"
+    },
+    "fullVideoLabelsOnThumbnailsMode": {
+        "message": "When an entire video is a category, on video thumbnails ",
+        "description": "Referring to the category pill that is shown on videos that are entirely sponsor or entirely selfpromo on recommended videos, in searches or on the homepage."
+    },
+    "chooseACategory": {
+        "message": "Choose a category"
+    },
+    "channelDataNotFound": {
+        "message": "Creator ID not detected. If you are using an embedded player, please watch on the main site. The site may also have changed its layout; if you think this is the issue, please comment here:",
+        "description": "This error appears in an alert when they try to whitelist a channel and the extension is unable to determine what channel they are looking at."
+    },
+    "enableSpeedUp": {
+        "message": "Speed up instead of skipping"
+    },
+    "whatEnableSpeedUp": {
+        "message": "When enabled, auto-skipped segments are played at the configured speed instead of being skipped immediately, allowing you to skim through them without missing anything."
+    },
+    "speedUpPlaybackRate": {
+        "message": "Speed-up Playback Rate"
+    },
+    "speedUpPlaybackRateDescription": {
+        "message": "Sets the playback speed for fast-forwarding segments (2x–16x). For example, 3x plays sponsor segments at 3x speed and restores normal speed afterward. If your current speed matches the configured rate, it multiplies (e.g., 2x current + 2x setting = 4x). Seeking or manually changing playback speed exits fast-forward immediately."
+    },
+    "incorrectCategory": {
+        "message": "Change Category"
+    },
+    "multipleSegments": {
+        "message": "Multiple segments"
+    },
+    "darkModeOptionsPage": {
+        "message": "Dark Mode Options Page"
+    },
+    "CopyDownvoteButtonInfo": {
+        "message": "Downvote and create a local copy for resubmission"
+    },
+    "OpenCategoryWikiPage": {
+        "message": "Open the wiki page for this category."
+    },
+    "CopyAndDownvote": {
+        "message": "Copy and Downvote"
+    },
+    "ContinueVoting": {
+        "message": "Continue Voting"
+    },
+    "ChangeCategoryTooltip": {
+        "message": "This will immediately apply to all of your segments"
+    },
+    "hideSegment": {
+        "message": "Hide Segment"
+    },
+    "yearAbbreviation": {
+        "message": "y",
+        "description": "100y"
+    },
+    "dayAbbreviation": {
+        "message": "d",
+        "description": "100d"
+    },
+    "hourAbbreviation": {
+        "message": "h",
+        "description": "100h"
+    },
+    "optionsTabBehavior": {
+        "message": "Behavior",
+        "description": "Appears in Options as a tab header for options related to categories and skipping behavior. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabInterface": {
+        "message": "Interface",
+        "description": "Appears in Options as a tab header for options related to GUI and sounds. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabKeyBinds": {
+        "message": "Keybinds",
+        "description": "Appears in Options as a tab header for keybinds. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabBackup": {
+        "message": "Backup/Restore",
+        "description": "Appears in Options as a tab header for options related to saving/restoring your settings. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "optionsTabAdvanced": {
+        "message": "Advanced",
+        "description": "Appears in Options as a tab header for advanced/niche options. To fit inside the button, it should not be longer than ~20-25 characters (depending on their width)."
+    },
+    "noticeCollapseLabel": {
+        "message": "Collapse Notice"
+    },
+    "noticeCollapseNever": {
+        "message": "Never"
+    },
+    "noticeFadeLabel": {
+        "message": "Fade Notice"
+    },
+    "noticeFadeNever": {
+        "message": "Never"
+    },
+    "noticeAppearanceHandled": {
+        "message": "Only after skip or mute"
+    },
+    "noticeAppearanceAll": {
+        "message": "All notices"
+    },
+    "unbind": {
+        "message": "Unbind",
+        "description": "Unbind keyboard shortcut"
+    },
+    "notSet": {
+        "message": "Not Set"
+    },
+    "change": {
+        "message": "Change"
+    },
+    "bilibiliKeybindWarning": {
+        "message": "This is a built-in website shortcut. Are you sure you want to use it?"
+    },
+    "resetToDefault": {
+        "message": "Reset All Settings"
+    },
+    "confirmResetToDefault": {
+        "message": "Are you sure you want to reset all settings to default? This action cannot be undone. Statistics, your Jev API key, recognition logs, and cached segments will be kept."
+    },
+    "importSegments": {
+        "message": "Import Segments"
+    },
+    "NoticeTimeAfterSkip": {
+        "message": "{seconds}s",
+        "description": "This is used on the popup to show how much time left. It will look like \"5s\". The word {seconds} will be replaced, so keep it here. Translations should only change the \"s\""
+    },
+    "syncDisabledWarning": {
+        "message": "Warning: Extension storage has been disabled in your browser. Settings will not be saved if you try saving them."
+    },
+    "syncDisabledWarningDeArrow": {
+        "message": "DeArrow will not function without storage."
+    },
+    "syncDisabledFirefoxSuggestions": {
+        "message": "You can enable it by going to about:config and setting the value of \"webextensions.storage.sync.enabled\" to true."
+    },
+    "storageWriteFailed": {
+        "message": "Failed to save extension local data; your changes may not be saved. Browser error: "
+    },
+    "dynamicAndCommentSponsorBlocker": {
+        "message": "Hide product links in feeds and comments"
+    },
+    "dynamicAndCommentSponsorWhitelistedChannels": {
+        "message": "Ignore your whitelist"
+    },
+    "whitelistManagement": {
+        "message": "Whitelist Management"
+    },
+    "whitelistCount": {
+        "message": "{0} creator(s) on whitelist"
+    },
+    "whitelistCountZero": {
+        "message": "Whitelist is empty"
+    },
+    "clearWhitelist": {
+        "message": "Clear Whitelist"
+    },
+    "clearWhitelistConfirm": {
+        "message": "Are you sure you want to clear the entire whitelist?"
+    },
+    "removeFromWhitelistConfirm": {
+        "message": "Are you sure you want to remove this creator from the whitelist?"
+    },
+    "whitelistUploaderName": {
+        "message": "Creator Name"
+    },
+    "whitelistUploaderId": {
+        "message": "UID"
+    },
+    "whitelistActions": {
+        "message": "Actions"
+    },
+    "whitelistRemove": {
+        "message": "Remove"
+    },
+    "whitelistEmptyHint": {
+        "message": "Whitelist is empty. You can add creators to the whitelist on video pages"
+    },
+    "whitelistUnknownUploader": {
+        "message": "Unknown Creator"
+    },
+    "lifecycleDebug": {
+        "message": "Output debug logs to console"
+    },
+    "lifecycleDebugDescription": {
+        "message": "When off, logs are kept only in page memory; when on, lifecycle and debug logs are also printed to the console."
+    },
+    "copyPageLogs": {
+        "message": "Copy Page Logs"
+    },
+    "copyPageLogsSuccess": {
+        "message": "Copied current page logs"
+    },
+    "copyPageLogsFailed": {
+        "message": "Failed to copy page logs"
+    },
+    "previewIncludeOtherSegments": {
+        "message": "Include other segments during edit preview"
+    },
+    "category_jumpscare_guideline1": {
+        "message": "Mark only the exact range where the jumpscare occurs, with accurate start and end times."
+    },
+    "category_jumpscare_guideline2": {
+        "message": "Do not mark an entire horror video broadly as a jumpscare segment."
+    },
+    "category_aigc_guideline1": {
+        "message": "The whole video's voiceover, script or visuals are AI generated"
+    },
+    "category_aigc_guideline2": {
+        "message": "Marks the whole video only; never a section of it"
+    },
+    "category_aigc_pill": {
+        "message": "The whole video is largely made or generated with AI tools",
+        "description": "Short description of this category"
+    },
+    "jevTitle": {
+        "message": "Jev Ad Detection"
+    },
+    "jevEnabled": {
+        "message": "Enable automatic detection"
+    },
+    "jevAutoSkip": {
+        "message": "Auto-skip detected segments"
+    },
+    "jevLogEnabled": {
+        "message": "Record detection logs"
+    },
+    "jevCacheEnabled": {
+        "message": "Enable segment cache"
+    },
+    "jevApiKey": {
+        "message": "Jev API key"
+    },
+    "jevApiKeyPlaceholder": {
+        "message": "Enter API key"
+    },
+    "jevExportSummaryLogs": {
+        "message": "Export summary logs"
+    },
+    "jevExportFullLogs": {
+        "message": "Export full logs (.zip)"
+    },
+    "jevClearLogs": {
+        "message": "Clear logs"
+    },
+    "jevLogsEmpty": {
+        "message": "No Jev logs to export."
+    },
+    "jevSummaryLogsExported": {
+        "message": "Exported $1 summary Jev log(s)."
+    },
+    "jevFullLogsExported": {
+        "message": "Exported $1 full Jev log(s) to zip."
+    },
+    "jevConfirmClearLogs": {
+        "message": "Clear all Jev logs? This cannot be undone."
+    },
+    "jevLogsCleared": {
+        "message": "Cleared all Jev logs."
+    },
+    "jevClearCache": {
+        "message": "Clear segment cache"
+    },
+    "jevConfirmClearCache": {
+        "message": "Clear all cached Jev segments? This cannot be undone."
+    },
+    "jevCacheCleared": {
+        "message": "Cleared all cached Jev segments."
+    }
+}
