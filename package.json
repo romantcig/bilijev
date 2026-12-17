@@ -1,6 +1,6 @@
 {
   "name": "bili-jev",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "纯本地运行的 B 站商业赞助 AI 识别与跳过扩展",
   "main": "background.js",
   "dependencies": {
