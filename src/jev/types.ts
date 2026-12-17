@@ -1,4 +1,4 @@
-export const JEV_MODEL = "jev-1.14.0";
+export const JEV_MODEL = "jev-1.16.0";
 export const JEV_SETTINGS_KEY = "jevSettings";
 export const JEV_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export const JEV_CACHE_DURATION_TOLERANCE_SECONDS = 2;
