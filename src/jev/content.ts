@@ -67,10 +67,8 @@ interface Session {
     bypassCache: boolean;
     /** 至少发出过一次 Jev 请求。 */
     triggered: boolean;
-    /** 数据层面的停滞原因（没有字幕且弹幕不足等），为空表示没有；不因设置变化而重试。 */
+    /** 数据层面的停滞原因（没有字幕且弹幕不足等），为空表示没有。 */
     blocked: string;
-    /** 因设置停下（未配置密钥或 Jev 已关闭），设置一变就重新判断。 */
-    paused: boolean;
     /** 第一处识别失败的原因。 */
     error: string;
     skips: { count: number; seconds: number; undos: number };
@@ -146,7 +144,6 @@ function ensureSession(): Session | undefined {
         bypassCache: false,
         triggered: false,
         blocked: "",
-        paused: false,
         error: "",
         skips: { count: 0, seconds: 0, undos: 0 },
     };
@@ -798,14 +795,9 @@ async function runSession(value: Session, time: number, duration: number): Promi
 async function processAtTime(time: number): Promise<void> {
     if (!isAllowedPageType()) return;
     if (whitelistState() !== "allow") return;
+    if (!enabled || !configured) return;
     const value = ensureSession();
-    if (!value || value.blocked || value.paused || value.scanning || value.completed) return;
-    if (!enabled || !configured) {
-        value.paused = true;
-        step(value, `${settingsReason()}，${value.triggered ? "停止识别" : "未识别"}`);
-        if (!value.cacheHit) save(value);
-        return;
-    }
+    if (!value || value.blocked || value.scanning || value.completed) return;
     // 时长未知时无法切分块与边界，也无法校验缓存时长，等后续播放进度更新再启动。
     const duration = getVideo()?.duration;
     if (!duration) return;
@@ -883,7 +875,7 @@ function status(value: Session): JevStatus {
         };
     }
     const tail = value.failed.size ? ` · ${value.failed.size} 块识别失败` : "";
-    const stopped = value.blocked || (value.paused ? settingsReason() : "");
+    const stopped = value.blocked;
     const result = value.fullVideo
         ? `识别为全片推广视频（仅标记）${tail}`
         : value.predicted.length
@@ -915,6 +907,9 @@ export function getJevStatus(): JevStatus | null {
     }
     if (wl === "pending") {
         return { logId: "", trigger: "处理中 · 正在校验 UP 主白名单", skip: "" };
+    }
+    if (!enabled || !configured) {
+        return { logId: "", trigger: `未触发 · ${settingsReason()}`, skip: "" };
     }
     return null;
 }
@@ -969,14 +964,7 @@ export function setupJevContent(): void {
     chrome.storage.onChanged.addListener((changes, area) => {
         if (area !== "local" || !changes.jevSettings) return;
         // 不另起会话：同一天同一视频只留一份日志，另起的那份会把带字幕和请求记录的这份覆盖掉。
-        void loadSettings().then(() => {
-            if (session?.paused && enabled && configured) {
-                session.paused = false;
-                step(session, "设置已更新，继续识别");
-                save(session);
-            }
-            void processAtTime(getVideo()?.currentTime ?? 0);
-        });
+        void loadSettings().then(() => processAtTime(getVideo()?.currentTime ?? 0));
     });
     void ready.then(() => processAtTime(getVideo()?.currentTime ?? 0));
 }
