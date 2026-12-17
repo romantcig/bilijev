@@ -508,7 +508,7 @@ async function runSentenceBatches(
             await ensureDanmakuRange(value, first - 60, last + 60, totalBlocks);
             if (!isCurrent(value) || !enabled) return;
             const danmaku = Object.values(value.log.danmakuSegments).flat();
-            const request = sentenceBatchRequest(subtitles, danmaku, indices, confirmedSponsors);
+            const request = sentenceBatchRequest(subtitles, danmaku, indices, confirmedSponsors, resolveVideoTitle());
             const answers = await infer(value, "sentences", request, [first, last]);
             if (!isCurrent(value) || !enabled) return;
             const judged: { index: number; score: number }[] = [];
@@ -568,6 +568,7 @@ async function runSubtitleRound2(
             const coarse = coarseBlockRequest(subtitles, danmaku, blockStart, blockEnd, {
                 confirmedSponsors,
                 windowKeys,
+                title: resolveVideoTitle(),
             });
             if (!coarse) return;
             try {
@@ -641,11 +642,12 @@ async function scanVideo(value: Session, startTime: number, duration: number): P
 
     const hitWindows: { start: number; end: number }[] = [];
     const coarseWindows: { key: string; start: number; end: number; score: number }[] = [];
+    const title = resolveVideoTitle();
     await scanCoarseBlocks(value, startTime, duration, {
         stage: "coarse",
         label: "粗判",
         contextPad: 15,
-        build: (danmaku, blockStart, blockEnd) => coarseBlockRequest(subtitles, danmaku, blockStart, blockEnd),
+        build: (danmaku, blockStart, blockEnd) => coarseBlockRequest(subtitles, danmaku, blockStart, blockEnd, { title }),
         onWindow: win => coarseWindows.push(win),
         onHit: win => hitWindows.push(win),
     });
