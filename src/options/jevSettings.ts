@@ -1,4 +1,4 @@
-import { logFileName } from "../jev/logFormat";
+import { buildLogsGuide, logFileName } from "../jev/logFormat";
 import { jevMessage } from "../jev/messages";
 import { DEFAULT_JEV_SETTINGS, loadJevSettings, saveJevSettings } from "../jev/settings";
 import { JevLog, JevLogSummary, JevSettings } from "../jev/types";
@@ -93,12 +93,13 @@ export function setupJevSettings(element: HTMLElement): void {
                     return;
                 }
                 const encoder = new TextEncoder();
-                const archive = await buildZip(
-                    logs.map(log => ({
+                const archive = await buildZip([
+                    { name: "AGENTS.md", data: encoder.encode(buildLogsGuide(logs)) },
+                    ...logs.map(log => ({
                         name: logFileName(log),
                         data: encoder.encode(JSON.stringify(log)),
-                    }))
-                );
+                    })),
+                ]);
                 triggerDownload(new Blob([archive as BlobPart], { type: "application/zip" }), "bili-jev-logs-full.zip");
                 if (logsStatus) logsStatus.textContent = msg("jevFullLogsExported", [String(logs.length)]);
             } catch (error) {
