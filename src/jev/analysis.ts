@@ -15,18 +15,25 @@ export const COARSE_HIT_THRESHOLD = 0.45;
 export const SHORT_VIDEO_DIRECT_SUBTITLES = 160;
 const COARSE_WINDOW_SECONDS = 30;
 const DANMAKU_COARSE_WINDOW_SECONDS = 60;
-const HIT_EXPAND_SECONDS = 15;
-const SENTENCE_CONTEXT_SECONDS = 35;
-const SENTENCE_BATCH_SIZE = 160;
-const OUTLINE_GROUP_SECONDS = 60;
-const OUTLINE_MAX_CHARS = 800;
+const HIT_EXPAND_SECONDS = 20;
+const SENTENCE_CONTEXT_SECONDS = 45;
+const SENTENCE_BATCH_SIZE = 260;
+const SENTENCE_BATCH_OVERLAP = 30;
+const SENTENCE_BATCH_STRIDE = SENTENCE_BATCH_SIZE - SENTENCE_BATCH_OVERLAP;
+const SENTENCE_CLUSTER_GAP_SECONDS = 45;
+const OUTLINE_GROUP_SECONDS = 30;
+const OUTLINE_MAX_CHARS = 2000;
 const DANMAKU_CONTEXT_SECONDS = 15;
 const DANMAKU_COARSE_CONTEXT_SECONDS = 20;
 const DANMAKU_HIT_EXPAND_SECONDS = 30;
 const DANMAKU_REGION_MAX_SECONDS = 240;
 const DANMAKU_REGION_CHUNK_SECONDS = 200;
 const SEGMENT_BRIDGE_SECONDS = 6;
+const GRAY_BRIDGE_SECONDS = 16;
+const GRAY_BRIDGE_MIN_SCORE = 0.4;
+const GRAY_BRIDGE_AVG_SCORE = 0.48;
 const SENTENCE_SCORE_THRESHOLD = 0.65;
+const MIN_SINGLE_LINE_SEGMENT_SECONDS = 3;
 const FULL_VIDEO_MIN_WINDOWS = 4;
 const FULL_VIDEO_HIT_RATIO = 0.8;
 const FULL_VIDEO_AVG_SCORE = 0.68;
@@ -50,18 +57,19 @@ const COARSE_AD_CRITERIA = {
         "brand intro/praise, sponsored product demo/specs/teardown, sponsored game/lore tie-in, " +
         "or commercial purchase/download/release CTA).",
     false:
-        "Independent editorial/educational/news content, creator's own non-commercial/fan/contest project, " +
-        "casual mentions, or general scientific/historical explanations with no paid sponsor.",
+        "Independent editorial/educational/news content, opening hook/topic setup without naming or pitching a sponsor, " +
+        "creator's own non-commercial/fan/contest project, casual mentions, or general scientific/historical explanations with no paid sponsor.",
 };
 
 const SENTENCE_AD_CRITERIA = {
     true:
         "Direct paid third-party commercial pitch or product demo/showcase: ad transition/setup or comedic skit " +
         "for the pitch, introducing/praising the sponsored brand/product, demonstrating the product or its output, " +
-        "product specs/hardware teardown, sponsored game/lore tie-in, or commercial purchase/download/release CTA.",
+        "product specs/hardware teardown, explaining the sponsored product's features/design or sponsored game's setting/plot, " +
+        "or commercial purchase/download/release CTA.",
     false:
-        "Independent editorial content, creator's own non-commercial/contest project, generic channel like/subscribe " +
-        "reminders, or general scientific, physical, historical, or manufacturing principles/processes explained " +
+        "Independent editorial content, creator's own non-commercial/contest project, generic channel like/subscribe reminders, " +
+        "or general scientific, physical, historical, etymological, or manufacturing principles/facts explained " +
         "in general (even when referenced alongside a product) rather than pitching or demoing the product.",
 };
 
@@ -180,11 +188,12 @@ export function extractFeatureDanmaku(lines: DanmakuLine[], start: number, end: 
         .map(entry => entry.line);
 }
 
+// 使用紧凑整数秒时间戳，既与 danmaku_signals 秒级时间轴对齐，又避免区间浮点格式带来多余输入开销。
 function formatTranscriptLines(subtitles: SubtitleLine[], indices: number[]): string[] {
-    return indices.map(index => `s${index} ${subtitles[index].content}`);
+    return indices.map(index => `s${index} [${Math.floor(subtitles[index].from)}s] ${subtitles[index].content}`);
 }
 
-/** 按 60 秒分桶生成全片紧凑大纲，超限时按桶均分余量并保留首尾以防片尾品牌揭晓或引流被截断。 */
+/** 按 30 秒分桶生成全片紧凑大纲，超限时按桶均分余量并保留首尾以防片尾品牌揭晓或引流被截断。 */
 function buildCompactVideoOutline(subtitles: SubtitleLine[]): string[] {
     const groups: { prefix: string; text: string }[] = [];
     let currentBucket: number | undefined;
@@ -295,8 +304,10 @@ export function sentenceBatchRequest(
         questions[`s${i}`] = {
             type: "noul",
             instructions: includeOutline
-                ? `Using \`video_outline\`, does \`s${i}\` in \`transcript_window\` match \`ad_criteria.true\`?`
-                : `\`s${i}\` in \`transcript_window\` matches \`ad_criteria.true\`.`,
+                ? `Using \`video_outline\`, is \`s${i}\` in \`transcript_window\` a paid third-party brand/product pitch, ` +
+                  `sponsored showcase/tie-in, or CTA per \`ad_criteria\` (not general principles or editorial setup)?`
+                : `Is \`s${i}\` in \`transcript_window\` a paid third-party brand/product pitch, ` +
+                  `sponsored showcase/tie-in, or CTA per \`ad_criteria\` (not general principles or editorial setup)?`,
         };
     }
 
@@ -380,31 +391,62 @@ export function fullVideoSponsorRequest(
 }
 
 export function segmentsFromSentences(subtitles: SubtitleLine[], scores: Map<number, number>): JevSegment[] {
-    const raw: JevSegment[] = [];
-    let current: JevSegment | undefined;
+    const raw: { seg: JevSegment; startIndex: number; endIndex: number }[] = [];
+    let current: { seg: JevSegment; startIndex: number; endIndex: number } | undefined;
     for (let index = 0; index < subtitles.length; index++) {
         const score = scores.get(index);
         if (score === undefined || score <= SENTENCE_SCORE_THRESHOLD) { current = undefined; continue; }
         const line = subtitles[index];
-        if (current) { current.end = line.to; current.scores.push(score); }
-        else {
-            current = { id: `jev-${index}-${line.from}`, start: line.from, end: line.to, scores: [score] };
+        if (current) {
+            current.seg.end = line.to;
+            current.seg.scores.push(score);
+            current.endIndex = index;
+        } else {
+            current = {
+                seg: { id: `jev-${index}-${line.from}`, start: line.from, end: line.to, scores: [score] },
+                startIndex: index,
+                endIndex: index,
+            };
             raw.push(current);
         }
     }
 
-    const bridged: JevSegment[] = [];
-    for (const seg of raw) {
+    const bridged: { seg: JevSegment; startIndex: number; endIndex: number }[] = [];
+    for (const item of raw) {
         const prev = bridged[bridged.length - 1];
-        if (prev && seg.start - prev.end <= SEGMENT_BRIDGE_SECONDS) {
-            prev.end = seg.end;
-            prev.scores.push(...seg.scores);
+        if (!prev) {
+            bridged.push(item);
+            continue;
+        }
+        const gap = item.seg.start - prev.seg.end;
+        let shouldBridge = gap <= SEGMENT_BRIDGE_SECONDS;
+        if (!shouldBridge && gap <= GRAY_BRIDGE_SECONDS) {
+            // 仅当夹缝内所有字幕均已判分且停留在不确定灰区（未跌回确定正片）时合并，避免单句随机波动或软广过渡把广告切碎。
+            const gapCount = item.startIndex - prev.endIndex - 1;
+            const gapScores: number[] = [];
+            for (let idx = prev.endIndex + 1; idx < item.startIndex; idx++) {
+                const s = scores.get(idx);
+                if (s === undefined) break;
+                gapScores.push(s);
+            }
+            if (gapCount > 0 && gapScores.length === gapCount) {
+                const minScore = Math.min(...gapScores);
+                const avgScore = gapScores.reduce((sum, s) => sum + s, 0) / gapScores.length;
+                shouldBridge = minScore >= GRAY_BRIDGE_MIN_SCORE && avgScore >= GRAY_BRIDGE_AVG_SCORE;
+            }
+        }
+        if (shouldBridge) {
+            prev.seg.end = item.seg.end;
+            prev.seg.scores.push(...item.seg.scores);
+            prev.endIndex = item.endIndex;
         } else {
-            bridged.push(seg);
+            bridged.push(item);
         }
     }
 
-    return bridged;
+    return bridged
+        .filter(item => item.endIndex > item.startIndex || item.seg.end - item.seg.start >= MIN_SINGLE_LINE_SEGMENT_SECONDS)
+        .map(item => item.seg);
 }
 
 function pickBucketItems(
@@ -807,24 +849,32 @@ export function buildSentenceBatches(
     intervals: [number, number][],
     playTime: number
 ): number[][] {
-    const targetIndices: number[] = [];
-    const seen = new Set<number>();
-    for (const [from, to] of intervals) {
-        for (let index = 0; index < subtitles.length; index++) {
-            if (seen.has(index)) continue;
-            if (subtitles[index].to <= from || subtitles[index].from >= to) continue;
-            seen.add(index);
-            targetIndices.push(index);
-        }
+    // 按邻近上下文簇归并命中区间后再独立建批，防止远处零星误触挤占配额或把同一长广告腰斩成失忆片段。
+    const sorted = [...intervals].sort((a, b) => a[0] - b[0]);
+    const clusters: [number, number][] = [];
+    for (const [from, to] of sorted) {
+        const prev = clusters[clusters.length - 1];
+        if (prev && from <= prev[1] + SENTENCE_CLUSTER_GAP_SECONDS) prev[1] = Math.max(prev[1], to);
+        else clusters.push([from, to]);
     }
-    targetIndices.sort((a, b) => a - b);
 
     const batches: { indices: number[]; dist: number }[] = [];
-    for (let pos = 0; pos < targetIndices.length; pos += SENTENCE_BATCH_SIZE) {
-        const slice = targetIndices.slice(pos, pos + SENTENCE_BATCH_SIZE);
-        const mid = (subtitles[slice[0]].from + subtitles[slice[slice.length - 1]].to) / 2;
-        batches.push({ indices: slice, dist: Math.abs(mid - playTime) });
+    for (const [from, to] of clusters) {
+        const indices: number[] = [];
+        for (let index = 0; index < subtitles.length; index++) {
+            if (subtitles[index].to <= from || subtitles[index].from >= to) continue;
+            indices.push(index);
+        }
+        if (!indices.length) continue;
+        for (let pos = 0; pos < indices.length; pos += SENTENCE_BATCH_STRIDE) {
+            // 超限长簇保留 SENTENCE_BATCH_OVERLAP 句重叠，避免后半段失去前段品牌与转场上下文。
+            const slice = indices.slice(pos, pos + SENTENCE_BATCH_SIZE);
+            const mid = (subtitles[slice[0]].from + subtitles[slice[slice.length - 1]].to) / 2;
+            batches.push({ indices: slice, dist: Math.abs(mid - playTime) });
+            if (pos + SENTENCE_BATCH_SIZE >= indices.length) break;
+        }
     }
+
     return batches.sort((a, b) => a.dist - b.dist).map(batch => batch.indices);
 }
 
