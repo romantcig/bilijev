@@ -17,12 +17,11 @@ import {
     fullVideoSponsorRequest,
     hasFullVideoDanmakuConsensus,
     mergeDanmakuSegments,
-    mergeIntervals,
     segmentsFromDanmakuRegion,
     segmentsFromSentences,
     sentenceBatchRequest,
+    SHORT_VIDEO_DIRECT_SUBTITLES,
     shouldCheckFullVideoSponsor,
-    summarizeConfirmedSponsors,
 } from "./analysis";
 import { setupFullVideoBadge } from "./fullVideoBadge";
 import { canonicalVideoUrl, extractVideoTitle, sanitizeSubtitleTrack } from "./logFormat";
@@ -45,6 +44,8 @@ import {
 } from "./types";
 
 const BLOCK_SECONDS = 360;
+/** 单次粗判覆盖上限，避免超长视频撞上 Jev 单次 state 上限。 */
+const COARSE_BLOCK_SECONDS = 1500;
 
 interface Session {
     identity: string;
@@ -414,18 +415,20 @@ async function scanCoarseBlocks(
         onHit: (win: { start: number; end: number }) => void;
     }
 ): Promise<number> {
-    const totalBlocks = Math.max(1, Math.ceil(duration / BLOCK_SECONDS));
-    const currentBlock = Math.min(totalBlocks - 1, Math.max(0, Math.floor(startTime / BLOCK_SECONDS)));
-    const blockOrder = Array.from({ length: totalBlocks }, (_, i) => i)
+    const totalDanmakuBlocks = Math.max(1, Math.ceil(duration / BLOCK_SECONDS));
+    const totalCoarseBlocks = Math.max(1, Math.ceil(duration / COARSE_BLOCK_SECONDS));
+    const currentBlock = Math.min(totalCoarseBlocks - 1, Math.max(0, Math.floor(startTime / COARSE_BLOCK_SECONDS)));
+    const blockOrder = Array.from({ length: totalCoarseBlocks }, (_, i) => i)
         .filter(block => !value.analyzed.has(block) && !value.failed.has(block))
         .sort((a, b) => Math.abs(a - currentBlock) - Math.abs(b - currentBlock));
 
     await Promise.all(blockOrder.map(async block => {
         if (!isCurrent(value) || !enabled) return;
-        const blockStart = block * BLOCK_SECONDS;
-        const blockEnd = Math.min(blockStart + BLOCK_SECONDS, duration);
+        const blockStart = block * COARSE_BLOCK_SECONDS;
+        const blockEnd = Math.min(blockStart + COARSE_BLOCK_SECONDS, duration);
+        const scope = totalCoarseBlocks === 1 ? "全片" : `第 ${block + 1} 块`;
         try {
-            await ensureDanmakuRange(value, blockStart - options.contextPad, blockEnd + options.contextPad, totalBlocks);
+            await ensureDanmakuRange(value, blockStart - options.contextPad, blockEnd + options.contextPad, totalDanmakuBlocks);
             if (!isCurrent(value) || !enabled) return;
             const danmaku = Object.values(value.log.danmakuSegments).flat();
             const coarse = options.build(danmaku, blockStart, blockEnd);
@@ -446,21 +449,21 @@ async function scanCoarseBlocks(
                 }
             }
             step(value, hits.length
-                ? `第 ${block + 1} 块${options.label} ${coarse.windows.length} 个窗口，命中：${hits.map(hit => `${clock(hit.start)}–${clock(hit.end)}（${hit.score.toFixed(2)}）`).join("、")}`
-                : `第 ${block + 1} 块${options.label} ${coarse.windows.length} 个窗口，未命中`);
+                ? `${scope}${options.label} ${coarse.windows.length} 个窗口，命中：${hits.map(hit => `${clock(hit.start)}–${clock(hit.end)}（${hit.score.toFixed(2)}）`).join("、")}`
+                : `${scope}${options.label} ${coarse.windows.length} 个窗口，未命中`);
             value.analyzed.add(block);
             value.failed.delete(block);
         } catch (error) {
             const reason = describe(error);
             value.failed.add(block);
             if (!value.error) value.error = reason;
-            step(value, `第 ${block + 1} 块${options.label}失败：${reason}`);
+            step(value, `${scope}${options.label}失败：${reason}`);
             save(value);
             console.error(`[BiliJev] ${options.label}失败`, error);
         }
     }));
 
-    return totalBlocks;
+    return totalDanmakuBlocks;
 }
 
 async function runFullVideoCheck(value: Session, duration: number): Promise<"full" | "continue" | "failed"> {
@@ -490,11 +493,10 @@ async function runSentenceBatches(
     value: Session,
     totalBlocks: number,
     batches: number[][],
-    confirmedSponsors?: string[]
+    options: { title: string; includeOutline: boolean }
 ): Promise<boolean> {
     if (!batches.length) return false;
     const subtitles = value.log.subtitles;
-    const label = confirmedSponsors?.length ? "补判" : "细判";
     let failed = false;
 
     await Promise.all(batches.map(async indices => {
@@ -505,7 +507,7 @@ async function runSentenceBatches(
             await ensureDanmakuRange(value, first - 60, last + 60, totalBlocks);
             if (!isCurrent(value) || !enabled) return;
             const danmaku = Object.values(value.log.danmakuSegments).flat();
-            const request = sentenceBatchRequest(subtitles, danmaku, indices, confirmedSponsors, resolveVideoTitle());
+            const request = sentenceBatchRequest(subtitles, danmaku, indices, options);
             const answers = await infer(value, "sentences", request, [first, last]);
             if (!isCurrent(value) || !enabled) return;
             const judged: { index: number; score: number }[] = [];
@@ -514,100 +516,19 @@ async function runSentenceBatches(
                 value.scores.set(index, Math.max(value.scores.get(index) ?? 0, score));
                 judged.push({ index, score });
             }
-            step(value, `${label} ${clock(first)}–${clock(last)}（${indices.length} 句）：${judged.map(item => `${clock(subtitles[item.index].from)} ${item.score.toFixed(2)}`).join("、")}`);
+            step(value, `细判 ${clock(first)}–${clock(last)}（${indices.length} 句）：${judged.map(item => `${clock(subtitles[item.index].from)} ${item.score.toFixed(2)}`).join("、")}`);
             publishSegments(value, segmentsFromSentences(subtitles, value.scores));
         } catch (error) {
             failed = true;
             const reason = describe(error);
             if (!value.error) value.error = reason;
-            step(value, `${label} ${clock(first)}–${clock(last)} 失败：${reason}`);
+            step(value, `细判 ${clock(first)}–${clock(last)} 失败：${reason}`);
             save(value);
-            console.error(`[BiliJev] ${label}失败`, error);
+            console.error("[BiliJev] 细判失败", error);
         }
     }));
 
     return failed;
-}
-
-async function runSubtitleRound2(
-    value: Session,
-    startTime: number,
-    duration: number,
-    totalBlocks: number,
-    coarseWindows: { key: string; start: number; end: number; score: number }[],
-    mergedHits: [number, number][]
-): Promise<boolean> {
-    if (!isCurrent(value) || !enabled) return false;
-    const subtitles = value.log.subtitles;
-    const confirmed = segmentsFromSentences(subtitles, value.scores);
-    if (!confirmed.length) return false;
-
-    const confirmedSponsors = summarizeConfirmedSponsors(subtitles, confirmed, value.scores);
-    if (!confirmedSponsors.length) return false;
-
-    const unhitByBlock = new Map<number, Set<string>>();
-    for (const win of coarseWindows) {
-        if (win.score > COARSE_HIT_THRESHOLD) continue;
-        const block = Math.floor(win.start / BLOCK_SECONDS);
-        const keys = unhitByBlock.get(block);
-        if (keys) keys.add(win.key);
-        else unhitByBlock.set(block, new Set([win.key]));
-    }
-
-    let round2Failed = false;
-    const round2Hits: { start: number; end: number }[] = [];
-    if (unhitByBlock.size) {
-        const danmaku = Object.values(value.log.danmakuSegments).flat();
-        await Promise.all([...unhitByBlock.entries()].map(async ([block, windowKeys]) => {
-            if (!isCurrent(value) || !enabled) return;
-            const blockStart = block * BLOCK_SECONDS;
-            const blockEnd = Math.min(blockStart + BLOCK_SECONDS, duration);
-            const coarse = coarseBlockRequest(subtitles, danmaku, blockStart, blockEnd, {
-                confirmedSponsors,
-                windowKeys,
-                title: resolveVideoTitle(),
-            });
-            if (!coarse) return;
-            try {
-                const answers = await infer(value, "coarse", coarse.request, [blockStart, blockEnd]);
-                if (!isCurrent(value) || !enabled) return;
-                const hits: { start: number; end: number; score: number }[] = [];
-                for (const win of coarse.windows) {
-                    const score = answers[win.key].noul ?? 0;
-                    if (score > COARSE_HIT_THRESHOLD) {
-                        hits.push({ start: win.start, end: win.end, score });
-                        round2Hits.push(win);
-                    }
-                }
-                if (hits.length) {
-                    step(value, `第 ${block + 1} 块关联补判命中：${hits.map(hit => `${clock(hit.start)}–${clock(hit.end)}（${hit.score.toFixed(2)}）`).join("、")}`);
-                }
-            } catch (error) {
-                round2Failed = true;
-                const reason = describe(error);
-                if (!value.error) value.error = reason;
-                step(value, `第 ${block + 1} 块关联补判失败：${reason}`);
-                save(value);
-                console.error("[BiliJev] 关联补判失败", error);
-            }
-        }));
-    }
-
-    if (!isCurrent(value) || !enabled) return round2Failed;
-
-    const orphanHits = mergedHits.filter(([from, to]) => !confirmed.some(seg => seg.end > from && seg.start < to));
-    const recheckIntervals = mergeIntervals([...orphanHits, ...expandHitIntervals(round2Hits, duration)]);
-    if (!recheckIntervals.length) return round2Failed;
-
-    const round2Batches = buildSentenceBatches(
-        subtitles,
-        recheckIntervals,
-        getVideo()?.currentTime ?? startTime,
-        value.scores,
-        true
-    );
-    const fineFailed = await runSentenceBatches(value, totalBlocks, round2Batches, confirmedSponsors);
-    return round2Failed || fineFailed;
 }
 
 async function scanVideo(value: Session, startTime: number, duration: number): Promise<void> {
@@ -637,14 +558,33 @@ async function scanVideo(value: Session, startTime: number, duration: number): P
         return;
     }
 
+    const title = resolveVideoTitle();
+    if (subtitles.length <= SHORT_VIDEO_DIRECT_SUBTITLES) {
+        const allIndices = subtitles.map((_, i) => i);
+        const fineFailed = await runSentenceBatches(value, totalBlocks, [allIndices], { title, includeOutline: false });
+        if (!isCurrent(value) || !enabled) return;
+        const segments = segmentsFromSentences(subtitles, value.scores);
+        const covered = segments.reduce((sum, seg) => sum + (seg.end - seg.start), 0);
+        if (!fullChecked && duration >= 120 && covered / duration >= 0.8) {
+            const outcome = await runFullVideoCheck(value, duration);
+            if (outcome === "full") {
+                saveCache(value, duration, "subtitle");
+                return;
+            }
+            if (outcome !== "continue") return;
+        }
+        value.completed = true;
+        if (!fineFailed) saveCache(value, duration, "subtitle");
+        return;
+    }
+
     const hitWindows: { start: number; end: number }[] = [];
     const coarseWindows: { key: string; start: number; end: number; score: number }[] = [];
-    const title = resolveVideoTitle();
     await scanCoarseBlocks(value, startTime, duration, {
         stage: "coarse",
         label: "粗判",
         contextPad: 15,
-        build: (danmaku, blockStart, blockEnd) => coarseBlockRequest(subtitles, danmaku, blockStart, blockEnd, { title }),
+        build: (danmaku, blockStart, blockEnd) => coarseBlockRequest(subtitles, danmaku, blockStart, blockEnd, title),
         onWindow: win => coarseWindows.push(win),
         onHit: win => hitWindows.push(win),
     });
@@ -669,13 +609,12 @@ async function scanVideo(value: Session, startTime: number, duration: number): P
     }
 
     const playTime = getVideo()?.currentTime ?? startTime;
-    const batches = buildSentenceBatches(subtitles, mergedHits, playTime, value.scores);
-    const fineFailed = await runSentenceBatches(value, totalBlocks, batches);
-    const round2Failed = await runSubtitleRound2(value, startTime, duration, totalBlocks, coarseWindows, mergedHits);
+    const batches = buildSentenceBatches(subtitles, mergedHits, playTime);
+    const fineFailed = await runSentenceBatches(value, totalBlocks, batches, { title, includeOutline: true });
 
     if (isCurrent(value) && enabled) {
         value.completed = true;
-        if (value.failed.size === 0 && !fineFailed && !round2Failed) saveCache(value, duration, "subtitle");
+        if (value.failed.size === 0 && !fineFailed) saveCache(value, duration, "subtitle");
     }
 }
 

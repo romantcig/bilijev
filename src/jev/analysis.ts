@@ -12,16 +12,14 @@ const FULL_VIDEO_DANMAKU_MIN_BUCKETS = 3;
 const NOISE_RE = /^[?？!！.。…~～^+\-*/=a-zA-Z0-9\s\u115f]+$|^(?:哈+|啊+|草+|呜+|哦+|呃+|嗯+|6+|233+)$/i;
 
 export const COARSE_HIT_THRESHOLD = 0.45;
-const COARSE_WINDOW_SECONDS = 60;
-const HIT_EXPAND_SECONDS = 45;
-const SENTENCE_CONTEXT_SECONDS = 45;
-const SENTENCE_BATCH_SIZE = 80;
-const SENTENCE_BATCH_OVERLAP = 15;
-const SENTENCE_BATCH_STRIDE = SENTENCE_BATCH_SIZE - SENTENCE_BATCH_OVERLAP;
-const CONFIRMED_SPONSOR_EXCERPT_CHARS = 500;
-// 按 30 秒分桶保留时间锚点并省掉逐句时间戳；2500 字上限在 10–15 分钟实测样本中兼顾前后端线索召回与 +18% 以内输入增量（更长命中样本边界未测）。
-const OUTLINE_GROUP_SECONDS = 30;
-const OUTLINE_MAX_CHARS = 2500;
+export const SHORT_VIDEO_DIRECT_SUBTITLES = 160;
+const COARSE_WINDOW_SECONDS = 30;
+const DANMAKU_COARSE_WINDOW_SECONDS = 60;
+const HIT_EXPAND_SECONDS = 15;
+const SENTENCE_CONTEXT_SECONDS = 35;
+const SENTENCE_BATCH_SIZE = 160;
+const OUTLINE_GROUP_SECONDS = 60;
+const OUTLINE_MAX_CHARS = 800;
 const DANMAKU_CONTEXT_SECONDS = 15;
 const DANMAKU_COARSE_CONTEXT_SECONDS = 20;
 const DANMAKU_HIT_EXPAND_SECONDS = 30;
@@ -29,7 +27,7 @@ const DANMAKU_REGION_MAX_SECONDS = 240;
 const DANMAKU_REGION_CHUNK_SECONDS = 200;
 const SEGMENT_BRIDGE_SECONDS = 6;
 const SENTENCE_SCORE_THRESHOLD = 0.65;
-const FULL_VIDEO_MIN_WINDOWS = 2;
+const FULL_VIDEO_MIN_WINDOWS = 4;
 const FULL_VIDEO_HIT_RATIO = 0.8;
 const FULL_VIDEO_AVG_SCORE = 0.68;
 const FULL_VIDEO_COARSE_HIT_THRESHOLD = 0.45;
@@ -68,13 +66,8 @@ const SENTENCE_AD_CRITERIA = {
 };
 
 const DANMAKU_COARSE_CRITERIA = {
-    true:
-        "Viewer danmaku in this time window indicates an embedded commercial sponsorship/ad break is happening or starting here " +
-        "(e.g., timestamp jump markers using '工程'/'跃迁'/'空降'/'跳伞', thanking sponsors like '感谢金主', " +
-        "'欢迎回来' marking return from ad, or viewers suddenly discussing a promoted product/brand/buying experience unrelated to the main video topic).",
-    false:
-        "Normal viewer reactions to the main video topic, regular jokes/memes, or a video whose main topic itself is discussing ads/commerce " +
-        "without an embedded sponsor break; or isolated opening/ending meta comments with no actual ad segment.",
+    true: "Viewer danmaku signals an embedded sponsor break here ('工程'/'跃迁'/'空降'/'感谢金主'/'欢迎回来', or discussing a promoted product).",
+    false: "Normal topic reactions/memes, ad-topic video without embedded break, or isolated meta comments.",
 };
 
 const DANMAKU_AD_RULES = {
@@ -187,15 +180,11 @@ export function extractFeatureDanmaku(lines: DanmakuLine[], start: number, end: 
         .map(entry => entry.line);
 }
 
-function formatTranscriptLines(subtitles: SubtitleLine[], indices: number[], includeTimestamps = true): string[] {
-    return indices.map(index =>
-        includeTimestamps
-            ? `s${index} [${subtitles[index].from.toFixed(1)}-${subtitles[index].to.toFixed(1)}] ${subtitles[index].content}`
-            : `s${index} ${subtitles[index].content}`
-    );
+function formatTranscriptLines(subtitles: SubtitleLine[], indices: number[]): string[] {
+    return indices.map(index => `s${index} ${subtitles[index].content}`);
 }
 
-/** 按 30 秒分桶生成全片紧凑大纲，超限时按桶均分余量并保留首尾以防片尾品牌揭晓或引流被截断。 */
+/** 按 60 秒分桶生成全片紧凑大纲，超限时按桶均分余量并保留首尾以防片尾品牌揭晓或引流被截断。 */
 function buildCompactVideoOutline(subtitles: SubtitleLine[]): string[] {
     const groups: { prefix: string; text: string }[] = [];
     let currentBucket: number | undefined;
@@ -238,45 +227,38 @@ export function coarseBlockRequest(
     danmaku: DanmakuLine[],
     blockStart: number,
     blockEnd: number,
-    options?: { confirmedSponsors?: string[]; windowKeys?: Set<string>; title?: string }
+    title?: string
 ): CoarseBlock | null {
-    const blockIndices: number[] = [];
-    for (let i = 0; i < subtitles.length; i++) {
-        if (subtitles[i].to > blockStart - DANMAKU_CONTEXT_SECONDS && subtitles[i].from < blockEnd + DANMAKU_CONTEXT_SECONDS) {
-            blockIndices.push(i);
-        }
-    }
-    if (!blockIndices.length) return null;
-
-    const confirmedSponsors = options?.confirmedSponsors;
-    const hasConfirmed = Boolean(confirmedSponsors?.length);
-    const continuationNote = hasConfirmed ? " or callback to `confirmed_sponsors_in_video`" : "";
+    const paragraphs: string[] = [];
     const windows: { key: string; start: number; end: number }[] = [];
     const questions: JevRequest["questions"] = {};
     for (let ws = blockStart; ws < blockEnd; ws += COARSE_WINDOW_SECONDS) {
         const we = Math.min(ws + COARSE_WINDOW_SECONDS, blockEnd);
-        const inWindow = blockIndices.filter(i => subtitles[i].to > ws && subtitles[i].from < we);
-        if (!inWindow.length) continue;
-        const key = `w_${ws}_${Math.ceil(we)}`;
-        if (options?.windowKeys && !options.windowKeys.has(key)) continue;
+        const lines = subtitles.filter(line => line.to > ws && line.from < we).map(line => line.content);
+        if (!lines.length) continue;
+        const endSec = Math.ceil(we);
+        paragraphs.push(`[${ws}-${endSec}s] ${lines.join("，")}`);
+        const key = `w_${ws}_${endSec}`;
         windows.push({ key, start: ws, end: we });
         questions[key] = {
             type: "noul",
             instructions:
-                `In \`transcript\`, \`s${inWindow[0]}\`..\`s${inWindow[inWindow.length - 1]}\` (${ws}-${Math.round(we)}s) ` +
-                `contains a paid third-party sponsorship or brand/product pitch${continuationNote} per \`ad_criteria\` ` +
-                `(use \`danmaku_signals\` as secondary context).`,
+                `In \`transcript\`, \`[${ws}-${endSec}s]\` contains a paid third-party sponsorship or brand/product pitch ` +
+                `per \`ad_criteria\` (use \`danmaku_signals\` as secondary context).`,
         };
     }
     if (!windows.length) return null;
 
     const state: Record<string, unknown> = {
-        transcript: formatTranscriptLines(subtitles, blockIndices, false),
-        danmaku_signals: extractFeatureDanmaku(danmaku, Math.max(0, blockStart - DANMAKU_CONTEXT_SECONDS), blockEnd + DANMAKU_CONTEXT_SECONDS),
+        transcript: paragraphs.join("\n"),
+        danmaku_signals: extractFeatureDanmaku(
+            danmaku,
+            Math.max(0, blockStart - DANMAKU_CONTEXT_SECONDS),
+            blockEnd + DANMAKU_CONTEXT_SECONDS
+        ).join("\n"),
         ad_criteria: COARSE_AD_CRITERIA,
     };
-    if (options?.title) state.video_title = options.title;
-    if (hasConfirmed) state.confirmed_sponsors_in_video = confirmedSponsors;
+    if (title) state.video_title = title;
 
     return {
         request: {
@@ -292,36 +274,33 @@ export function sentenceBatchRequest(
     subtitles: SubtitleLine[],
     danmaku: DanmakuLine[],
     indices: number[],
-    confirmedSponsors?: string[],
-    title?: string
+    options?: { title?: string; includeOutline?: boolean }
 ): JevRequest {
-    const first = indices[0];
-    const last = indices[indices.length - 1];
-    const ctxBefore: number[] = [];
-    for (let i = 0; i < first; i++) {
-        if (subtitles[i].to >= subtitles[first].from - SENTENCE_CONTEXT_SECONDS) ctxBefore.push(i);
-    }
-    const ctxAfter: number[] = [];
-    for (let i = last + 1; i < subtitles.length; i++) {
-        if (subtitles[i].from <= subtitles[last].to + SENTENCE_CONTEXT_SECONDS) ctxAfter.push(i);
+    const includeOutline = options?.includeOutline ?? true;
+    const contextIntervals = mergeIntervals(
+        indices.map(i => [
+            Math.max(0, subtitles[i].from - SENTENCE_CONTEXT_SECONDS),
+            subtitles[i].to + SENTENCE_CONTEXT_SECONDS,
+        ])
+    );
+    const windowIndices: number[] = [];
+    for (let i = 0; i < subtitles.length; i++) {
+        if (contextIntervals.some(([from, to]) => subtitles[i].to > from && subtitles[i].from < to)) {
+            windowIndices.push(i);
+        }
     }
 
-    const windowIndices = [...ctxBefore, ...indices, ...ctxAfter];
-    const hasConfirmed = Boolean(confirmedSponsors?.length);
-    const callbackNote = hasConfirmed ? " (including callbacks for `confirmed_sponsors_in_video`)" : "";
     const questions: JevRequest["questions"] = {};
     for (const i of indices) {
         questions[`s${i}`] = {
             type: "noul",
-            instructions:
-                `Using \`video_outline\` for full-video sponsor context, is \`s${i}\` in \`transcript_window\` ` +
-                `direct paid third-party brand/product pitch, showcase/demo, specs, or CTA${callbackNote} per \`ad_criteria\` ` +
-                `(rather than general principles or unsponsored content)?`,
+            instructions: includeOutline
+                ? `Using \`video_outline\`, does \`s${i}\` in \`transcript_window\` match \`ad_criteria.true\`?`
+                : `\`s${i}\` in \`transcript_window\` matches \`ad_criteria.true\`.`,
         };
     }
 
     const state: Record<string, unknown> = {
-        video_outline: buildCompactVideoOutline(subtitles),
         transcript_window: formatTranscriptLines(subtitles, windowIndices),
         danmaku_signals: extractFeatureDanmaku(
             danmaku,
@@ -330,8 +309,8 @@ export function sentenceBatchRequest(
         ),
         ad_criteria: SENTENCE_AD_CRITERIA,
     };
-    if (title) state.video_title = title;
-    if (hasConfirmed) state.confirmed_sponsors_in_video = confirmedSponsors;
+    if (includeOutline) state.video_outline = buildCompactVideoOutline(subtitles);
+    if (options?.title) state.video_title = options.title;
 
     return {
         model: JEV_MODEL,
@@ -466,10 +445,11 @@ function compressDanmakuBlock(lines: DanmakuLine[], start: number, end: number):
         }
     }
 
-    if (entries.length <= DANMAKU_COARSE_MAX_LINES) return entries.map(entry => entry.line);
+    const maxLines = Math.max(DANMAKU_COARSE_MAX_LINES, Math.floor(((end - start) / 60) * 7));
+    if (entries.length <= maxLines) return entries.map(entry => entry.line);
     return entries
         .sort((a, b) => Number(b.hasSignal) - Number(a.hasSignal) || b.density - a.density)
-        .slice(0, DANMAKU_COARSE_MAX_LINES)
+        .slice(0, maxLines)
         .sort((a, b) => a.bucket - b.bucket)
         .map(entry => entry.line);
 }
@@ -500,8 +480,8 @@ export function danmakuCoarseBlockRequest(
 
     const windows: { key: string; start: number; end: number }[] = [];
     const questions: JevRequest["questions"] = {};
-    for (let ws = blockStart; ws < blockEnd; ws += COARSE_WINDOW_SECONDS) {
-        const we = Math.min(ws + COARSE_WINDOW_SECONDS, blockEnd);
+    for (let ws = blockStart; ws < blockEnd; ws += DANMAKU_COARSE_WINDOW_SECONDS) {
+        const we = Math.min(ws + DANMAKU_COARSE_WINDOW_SECONDS, blockEnd);
         const hasNearby = danmaku.some(line =>
             line.time >= ws - 10 && line.time < we + 10 && !isDanmakuNoise(normalizeDanmakuText(line.content))
         );
@@ -510,9 +490,7 @@ export function danmakuCoarseBlockRequest(
         windows.push({ key, start: ws, end: we });
         questions[key] = {
             type: "noul",
-            instructions:
-                `Based on \`danmaku\` (and \`video_title\` for main-topic context), is there an embedded commercial sponsor segment ` +
-                `occurring inside or overlapping the window ${formatClock(ws)}-${formatClock(we)}?`,
+            instructions: `In \`danmaku\` (\`video_title\`), is there an embedded sponsor break in ${formatClock(ws)}-${formatClock(we)}?`,
             criteria: DANMAKU_COARSE_CRITERIA,
         };
     }
@@ -521,7 +499,7 @@ export function danmakuCoarseBlockRequest(
     return {
         request: {
             model: JEV_MODEL,
-            state: { video_title: title, danmaku: dmLines },
+            state: { video_title: title, danmaku: dmLines.join("\n") },
             questions,
         },
         windows,
@@ -682,9 +660,7 @@ export function danmakuFineRegionRequest(
         slots.push({ key, start: ts, end: te });
         questions[key] = {
             type: "noul",
-            instructions:
-                `Per \`danmaku_ad_rules\` and \`danmaku_timeline\`, is ${formatClock(ts)}-${formatClock(te)} inside the sponsor ad break ` +
-                `(before any return/thank cues like '欢迎回来'/'正片'/'谢谢' or jump-target timestamp)?`,
+            instructions: `Per \`danmaku_ad_rules\` and \`danmaku_timeline\`, is ${formatClock(ts)}-${formatClock(te)} inside the sponsor ad break?`,
             criteria: {
                 true: "During the ad segment (including sparse silent gaps between start cues and end/return cues).",
                 false: "Before the ad begins, at/after return/thank cues, or part of a non-ad joke.",
@@ -710,7 +686,7 @@ export function danmakuFineRegionRequest(
     const state: Record<string, unknown> = {
         video_title: title,
         danmaku_ad_rules: DANMAKU_AD_RULES,
-        danmaku_timeline: dmTimeline,
+        danmaku_timeline: dmTimeline.join("\n"),
     };
     if (jumps.length) {
         state.jump_candidates = jumps.map(({ key, targetSec, targetClock, mentions, markerDanmaku, danmakuAroundTarget }) => ({
@@ -829,62 +805,27 @@ export function expandHitIntervals(
 export function buildSentenceBatches(
     subtitles: SubtitleLine[],
     intervals: [number, number][],
-    playTime: number,
-    scores: Map<number, number>,
-    recheckUnconfirmed = false
+    playTime: number
 ): number[][] {
-    const batches: { indices: number[]; dist: number }[] = [];
+    const targetIndices: number[] = [];
     const seen = new Set<number>();
     for (const [from, to] of intervals) {
-        const indices: number[] = [];
         for (let index = 0; index < subtitles.length; index++) {
             if (seen.has(index)) continue;
             if (subtitles[index].to <= from || subtitles[index].from >= to) continue;
-            const existing = scores.get(index);
-            if (recheckUnconfirmed ? (existing ?? 0) > SENTENCE_SCORE_THRESHOLD : existing !== undefined) continue;
             seen.add(index);
-            indices.push(index);
-        }
-        // 长区间切分保留 15 句重叠：避免批边界落在软广中段时，后批丢失前批已确立的上下文锚点。
-        for (let pos = 0; pos < indices.length; pos += SENTENCE_BATCH_STRIDE) {
-            const slice = indices.slice(pos, pos + SENTENCE_BATCH_SIZE);
-            const mid = (subtitles[slice[0]].from + subtitles[slice[slice.length - 1]].to) / 2;
-            batches.push({ indices: slice, dist: Math.abs(mid - playTime) });
-            if (pos + SENTENCE_BATCH_SIZE >= indices.length) break;
+            targetIndices.push(index);
         }
     }
+    targetIndices.sort((a, b) => a - b);
+
+    const batches: { indices: number[]; dist: number }[] = [];
+    for (let pos = 0; pos < targetIndices.length; pos += SENTENCE_BATCH_SIZE) {
+        const slice = targetIndices.slice(pos, pos + SENTENCE_BATCH_SIZE);
+        const mid = (subtitles[slice[0]].from + subtitles[slice[slice.length - 1]].to) / 2;
+        batches.push({ indices: slice, dist: Math.abs(mid - playTime) });
+    }
     return batches.sort((a, b) => a.dist - b.dist).map(batch => batch.indices);
-}
-
-export function summarizeConfirmedSponsors(
-    subtitles: SubtitleLine[],
-    segments: JevSegment[],
-    scores: Map<number, number>
-): string[] {
-    return segments
-        .map(seg => {
-            // 按得分择优抽样再按时间排回，避免从头截断时只留住铺垫而丢掉片尾品牌名与引流句。
-            const ranked = subtitles
-                .map((line, index) => ({ index, content: line.content, from: line.from, to: line.to, score: scores.get(index) ?? 0 }))
-                .filter(item => item.to > seg.start && item.from < seg.end && item.score > SENTENCE_SCORE_THRESHOLD)
-                .sort((a, b) => b.score - a.score);
-
-            const chosen: typeof ranked = [];
-            let length = 0;
-            for (const item of ranked) {
-                if (length + item.content.length > CONFIRMED_SPONSOR_EXCERPT_CHARS && chosen.length) continue;
-                chosen.push(item);
-                length += item.content.length;
-                if (length >= CONFIRMED_SPONSOR_EXCERPT_CHARS) break;
-            }
-            const text = chosen
-                .sort((a, b) => a.index - b.index)
-                .map(item => item.content)
-                .join("")
-                .slice(0, CONFIRMED_SPONSOR_EXCERPT_CHARS);
-            return text ? `[${formatClock(seg.start)}-${formatClock(seg.end)}] ${text}` : "";
-        })
-        .filter(Boolean);
 }
 
 export function buildDanmakuRegions(hitWindows: [number, number][], duration: number): [number, number][] {
@@ -893,7 +834,7 @@ export function buildDanmakuRegions(hitWindows: [number, number][], duration: nu
     for (const [ws, we] of sorted) {
         const prev = grouped[grouped.length - 1];
         // 仅合并相邻或间隔 <= 1 个粗判窗的命中，防止把远处孤立误触与真广告连成大区导致分数压扁。
-        if (prev && ws <= prev[1] + COARSE_WINDOW_SECONDS) prev[1] = Math.max(prev[1], we);
+        if (prev && ws <= prev[1] + DANMAKU_COARSE_WINDOW_SECONDS) prev[1] = Math.max(prev[1], we);
         else grouped.push([ws, we]);
     }
 
