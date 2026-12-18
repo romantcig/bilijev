@@ -132,13 +132,6 @@ function sourceLabel(source: ReturnType<typeof logSource>): string {
     return "来源未知";
 }
 
-function verdictLabel(verdict: LogVerdict): string {
-    if (verdict.kind === "full") return "全片推广";
-    if (verdict.kind === "segments") return "检出广告片段";
-    if (verdict.kind === "none") return "未发现广告";
-    return "未识别/未完成";
-}
-
 function displayTitle(title: string): string {
     return title.startsWith("《") && title.endsWith("》") ? title : `《${title}》`;
 }
@@ -166,7 +159,6 @@ export function buildLogsGuide(logs: JevLog[]): string {
     const segments = entries.filter(entry => entry.verdict.kind === "segments");
     const none = entries.filter(entry => entry.verdict.kind === "none");
     const unfinished = entries.filter(entry => entry.verdict.kind === "unfinished");
-    const danmakuOnly = entries.filter(entry => entry.source === "danmaku");
 
     const section = (title: string, items: typeof entries): string[] => [
         `### ${title} — ${items.length} 份`,
@@ -252,13 +244,6 @@ export function buildLogsGuide(logs: JevLog[]): string {
         ...section("检出广告片段（判为广告）", segments),
         ...section("未发现广告（没有被判）", none),
         ...section("未识别 / 未完成（不代表没有广告）", unfinished),
-        "## 仅弹幕无字幕的视频",
-        "",
-        ...(danmakuOnly.length
-            ? danmakuOnly.map(entry =>
-                `- ${entryHead(entry.log)} — 判定：${verdictLabel(entry.verdict)} · \`${entry.filename}\``)
-            : ["（无）"]),
-        "",
     ].join("\n");
 }
 
