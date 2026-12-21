@@ -30,7 +30,6 @@ import { waitCapturedSubtitles } from "./subtitleSource";
 import {
     DanmakuLine,
     JEV_CACHE_DURATION_TOLERANCE_SECONDS,
-    JEV_CACHE_TTL_MS,
     JEV_CACHE_VERSION,
     JEV_MODEL,
     JevCachedResult,
@@ -366,7 +365,6 @@ function isCacheValid(entry: unknown, duration: number): entry is JevCachedResul
     if (!entry || typeof entry !== "object" || Array.isArray(entry)) return false;
     const item = entry as JevCachedResult;
     if (item.model !== JEV_MODEL || item.version !== JEV_CACHE_VERSION) return false;
-    if (Date.now() - item.cachedAt > JEV_CACHE_TTL_MS) return false;
     if (Math.abs(item.duration - duration) > JEV_CACHE_DURATION_TOLERANCE_SECONDS) return false;
     return true;
 }
@@ -383,7 +381,6 @@ function saveCache(value: Session, duration: number, mode: "subtitle" | "danmaku
         duration,
         model: JEV_MODEL,
         version: JEV_CACHE_VERSION,
-        cachedAt: Date.now(),
     };
     void jevMessage("saveCachedSegments", { entry }).catch(error => console.error("[BiliJev] 保存片段缓存失败", error));
 }
@@ -720,7 +717,7 @@ async function runSession(value: Session, time: number, duration: number): Promi
             }
             if (cached && typeof cached === "object" && !Array.isArray(cached)) {
                 void jevMessage("deleteCachedSegments", { id: value.identity })
-                    .catch(error => console.error("[BiliJev] 删除过期缓存失败", error));
+                    .catch(error => console.error("[BiliJev] 删除失效缓存失败", error));
             }
         } catch (error) {
             console.error("[BiliJev] 读取片段缓存失败", error);

@@ -1,6 +1,5 @@
 export const JEV_MODEL = "jev-1.16.0";
 export const JEV_SETTINGS_KEY = "jevSettings";
-export const JEV_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 export const JEV_CACHE_DURATION_TOLERANCE_SECONDS = 2;
 export const JEV_CACHE_VERSION = 5;
 
@@ -57,7 +56,6 @@ export interface JevCachedResult {
     duration: number;
     model: string;
     version: number;
-    cachedAt: number;
 }
 
 /** 一次进入视频的完整现场，不区分最终有没有跳过。id 形如 `7f3a9c21`：`${bvid}:${cid}` SHA-1 前 8 位。 */
