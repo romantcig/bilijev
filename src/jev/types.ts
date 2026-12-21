@@ -1,7 +1,7 @@
 export const JEV_MODEL = "jev-1.16.0";
 export const JEV_SETTINGS_KEY = "jevSettings";
 export const JEV_CACHE_DURATION_TOLERANCE_SECONDS = 2;
-export const JEV_CACHE_VERSION = 5;
+export const JEV_CACHE_VERSION = 4;
 
 export interface SubtitleLine { from: number; to: number; content: string }
 export interface DanmakuLine { time: number; content: string }
